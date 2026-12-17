@@ -301,7 +301,7 @@ else if(a==="auth"){
  (async function(){
   var email=($("#em")&&$("#em").value||"").trim().toLowerCase(),p=$("#pw").value;
   var n=S.mode==="up"?($("#nm").value||"").trim():"";
-  if(!email||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))return er("Enter a valid email address.");
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return er("Enter a valid email address.");
   if(p.length<6)return er("Password must be at least 6 characters.");
   t.disabled=true;t.textContent="Please wait...";
   try{
