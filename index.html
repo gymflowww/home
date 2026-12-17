@@ -433,7 +433,30 @@ else if(a==='water'){var wm=S.u.water||(S.u.water={}),c=wm[td()]||0;wm[td()]=c==
 else if(a==='wlog'){var nv=+$('#wi').value;if(nv<25||nv>300)return;var arr=(S.u.wt||[]).filter(function(q){return q.d!==td()});arr.push({d:td(),w:nv});S.u.wt=arr;S.u.w=nv;save();view()}
 else if(a==='pp'){S.u.pfp=+v;save();view()}
 else if(a==='pg'){var g2=S.u.goals||(S.u.goals=[]),q2=g2.indexOf(v);if(q2>-1){if(g2.length>1)g2.splice(q2,1)}else if(g2.length<3)g2.push(v);save();view()}
-else if(a==='del'){if(!S.cf){S.cf=1;view();return}delete db[S.u.name.toLowerCase()];try{localStorage.setItem('gymx_users',JSON.stringify(db))}catch(e){}S.cf=0;run=null;tab='today';S.u={g:'',pfp:0};S.kits=mk();S.sel='easy';S.workout=null;S.mode='up';S.step='auth';view()}
+else if(a==='del'){
+ if(!S.cf){S.cf=1;view();return}
+ (async function(){
+  var user=auth.currentUser;
+  if(!user){er("You need to be logged in to delete your account.");return}
+  var password=prompt("For security, enter your account password to permanently delete your GymFlow account.");
+  if(password===null){S.cf=0;view();return}
+  if(!password){er("Enter your password to confirm account deletion.");return}
+  t.disabled=true;t.textContent="Deleting account...";
+  try{
+   var credential=firebase.auth.EmailAuthProvider.credential(user.email,password);
+   await user.reauthenticateWithCredential(credential);
+   await firestore.collection("users").doc(user.uid).delete();
+   try{await firestore.collection("players").doc(user.uid).delete()}catch(cleanupError){console.warn("Public player profile cleanup was blocked by Firestore rules:",cleanupError)}
+   await user.delete();
+   clearTimeout(saveTimer);S.cf=0;run=null;tab="today";UID=null;DB=null;P={};RQ=[];FR=[];
+   S.u={g:"",pfp:0};S.kits=mk();S.sel="easy";S.workout=null;S.mode="up";S.step="auth";S.err="Your account has been deleted.";view();
+  }catch(e){
+   console.error("Account deletion failed:",e);
+   var msg=e.code==="auth/wrong-password"||e.code==="auth/invalid-credential"?"Incorrect password. Your account was not deleted.":e.code==="auth/requires-recent-login"?"Please log in again, then retry account deletion.":e.code==="permission-denied"?"Firestore rules blocked deleting your profile. Your account was not deleted.":"Could not delete your account: "+(e.message||"Please try again.");
+   S.cf=0;er(msg);t.disabled=false;t.textContent="Delete account";view();
+  }
+ })();
+}
 else if(a==="out"){run=null;tab='today';S.cf=0;S.u={g:"",pfp:0};S.kits=mk();S.sel="easy";S.workout=null;S.mode="in";S.step="auth";view()}
 });
 function er(m){S.err=m;var e=$("#er");if(e)e.textContent=m}
