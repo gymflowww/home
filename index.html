@@ -457,7 +457,23 @@ else if(a==='terminate'){
   }
  })();
 }
-else if(a==="out"){run=null;tab='today';S.cf=0;S.u={g:"",pfp:0};S.kits=mk();S.sel="easy";S.workout=null;S.mode="in";S.step="auth";view()}
+else if(a==="out"){
+ if(t.disabled)return;
+ t.disabled=true;t.textContent="Logging out...";
+ (async function(){
+  try{
+   clearTimeout(saveTimer);
+   if(auth.currentUser)await auth.signOut();
+   run=null;tab="today";S.cf=0;UID=null;DB=null;P={};RQ=[];FR=[];
+   S.u={g:"",pfp:0};S.kits=mk();S.sel="easy";S.workout=null;S.mode="up";S.step="auth";S.err="";
+   view();
+  }catch(e){
+   console.error("Logout failed:",e);
+   er("Could not log out. Please check your connection and try again.");
+   t.disabled=false;t.textContent="Log out";
+  }
+ })();
+}
 });
 function er(m){S.err=m;var e=$("#er");if(e)e.textContent=m}
 document.addEventListener("input",function(ev){var t=ev.target;
@@ -486,7 +502,7 @@ auth.onAuthStateChanged(async function(user){
  }else{
   if(window._gymSocialUnsubs)window._gymSocialUnsubs.forEach(function(f){try{f()}catch(e){}});
   window._gymSocialUnsubs=[];UID=null;DB=null;P={};RQ=[];FR=[];
-  S.step="auth";S.u={g:"",pfp:0};S.kits=mk();S.sel="easy";S.workout=null;
+  S.step="auth";S.mode="up";S.err="";S.u={g:"",pfp:0};S.kits=mk();S.sel="easy";S.workout=null;
  }
  view();
 });
