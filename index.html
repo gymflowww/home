@@ -91,6 +91,11 @@ body.d{align-items:flex-start;padding:26px 20px}.dash{width:100%;max-width:1020p
 <body>
 <div class="orb o1"></div><div class="orb o2"></div>
 <div id="app"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
 <script>
 (function(){
 var $=function(s,r){return(r||document).querySelector(s)};
@@ -106,9 +111,31 @@ K("ext","Extreme","Extreme",45,[["Squats",100],["Jumping Jacks",100],["Knee Push
 var GOALS=["Lose weight","Build muscle","Get stronger","Boost stamina","Stay active","Improve flexibility"];var LV={"Easy":1,"Easy-Medium":2,"Medium":3,"Hard":4,"Extreme":5,"Custom":0};
 var AV=['<circle cx="24" cy="24" r="14" stroke="none"/>','<rect x="10" y="10" width="28" height="28" rx="3" stroke="none"/>','<path d="M24 8 40 38H8z" stroke="none"/>','<circle cx="24" cy="24" r="13" fill="none" stroke-width="5"/>','<rect x="8" y="12" width="8" height="24" stroke="none"/><rect x="20" y="6" width="8" height="36" stroke="none"/><rect x="32" y="18" width="8" height="18" stroke="none"/>','<path d="M20 6h8v14h14v8H28v14h-8V28H6v-8h14z" stroke="none"/>','<path d="M8 28a16 16 0 0 1 32 0z" stroke="none"/>','<path d="M24 5 43 24 24 43 5 24z" stroke="none"/>'];
 var av=function(i){return'<svg viewBox="0 0 48 48">'+AV[i]+'</svg>'};
-var db={};try{db=JSON.parse(localStorage.getItem("gymx_users")||"{}")}catch(e){}
+var db={};
+var firebaseConfig={
+ apiKey:"AIzaSyBoAmLE9ooT_7WyGsFgL-FrMjM6HsMLeEI",
+ authDomain:"gymflow-28852.firebaseapp.com",
+ projectId:"gymflow-28852",
+ storageBucket:"gymflow-28852.firebasestorage.app",
+ messagingSenderId:"250654137845",
+ appId:"1:250654137845:web:3794c551772acd29ccd4bc",
+ measurementId:"G-QQY4LPQ18Y"
+};
+firebase.initializeApp(firebaseConfig);
+var auth=firebase.auth();
+var firestore=firebase.firestore();
+var cloudUser=null,saveTimer=null,authReady=false;
 var last="",S={step:"auth",mode:"up",u:{g:"",pfp:0},kits:mk(),sel:"easy",err:"",workout:null};
-function save(){if(!S.u.name)return;S.u.kits=S.kits;S.u.sel=S.sel;S.u.workout=S.workout;if(S.step==="home")pubSoon();db[S.u.name.toLowerCase()]=S.u;try{localStorage.setItem("gymx_users",JSON.stringify(db))}catch(e){}}
+function save(){
+ if(!S.u.name||!auth.currentUser)return;
+ S.u.kits=S.kits;S.u.sel=S.sel;S.u.workout=S.workout;
+ clearTimeout(saveTimer);
+ saveTimer=setTimeout(function(){
+  var payload=Object.assign({},S.u,{updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+  firestore.collection("users").doc(auth.currentUser.uid).set(payload,{merge:true})
+   .catch(function(e){console.error("Cloud save failed:",e);S.err="Could not sync your progress. Check your connection.";});
+ },450);
+}
 function est(k){var t=0,it=k.ex.filter(function(e){return!e.s});it.forEach(function(e,i){t+=e.u==="sec"?e.v:e.v*(e.pl?2:1)*3;if(i<it.length-1)t+=e.r});return it.length?Math.max(1,Math.round(t/60)):0}
 function badge(d){var l=LV[d]||0,s="";for(var i=1;i<=5;i++)s+='<u class="'+(i<=l?"f":"")+'"></u>';return'<span class="bd"><s>'+s+'</s>'+d+'</span>'}
 function bmiOf(u){var h=u.h/100;return u.w/(h*h)}
@@ -121,10 +148,11 @@ var a=$("#app"),st=S.step,h;if(st==="home"){document.body.classList.add("d");if(
 if(st==="auth"){var up=S.mode==="up";
 h='<div class="card">'+head+'<h1>'+(up?"Build your body.":"Welcome back.")+'</h1><p class="sub">'+(up?"Create your account to get a plan that fits you.":"Log in to pick up where you left off.")+'</p>'+
 '<div class="tabs"><button data-a="m" data-v="up" class="'+(up?"on":"")+'">Sign up</button><button data-a="m" data-v="in" class="'+(up?"":"on")+'">Log in</button></div>'+
-'<label for="nm">Name</label><input id="nm" autocomplete="username" maxlength="24" value="'+esc(S.u.name||"")+'">'+
+(up?'<label for="nm">Name</label><input id="nm" autocomplete="nickname" maxlength="24" value="'+esc(S.u.name||"")+'">':'')+
+'<label for="em">Email</label><input id="em" type="email" autocomplete="email" maxlength="120" value="'+esc(S.u.email||"")+'">'+
 '<label for="pw">Password</label><input id="pw" type="password" autocomplete="'+(up?"new-password":"current-password")+'">'+
 (up?'<label>Gender</label><div class="pills">'+["Male","Female","Other"].map(function(g){return'<button data-a="g" data-v="'+g+'" class="'+(S.u.g===g?"on":"")+'">'+g+'</button>'}).join("")+'</div>':"")+
-'<div class="err" id="er">'+esc(S.err)+'</div><button class="btn" data-a="auth">'+(up?"Create account":"Log in")+'</button></div>'}
+'<div class="err" id="er">'+esc(S.err)+'</div><button class="btn" data-a="auth">'+(up?"Create account":"Log in")+'</button><div style="display:flex;align-items:center;gap:12px;margin:16px 0;color:var(--mu);font-size:12px"><span style="height:1px;background:var(--bd);flex:1"></span>OR<span style="height:1px;background:var(--bd);flex:1"></span></div><button class="ghost" style="width:100%;margin:0" data-a="google">Continue with Google</button></div>'}
 else if(st==="pfp"){h='<div class="card">'+head+dots(1)+'<h2 style="margin-top:22px">Pick your profile picture</h2><p class="sub">You can change it later.</p><div class="pg">'+AV.map(function(_,i){return'<button data-a="p" data-v="'+i+'" aria-label="Avatar '+(i+1)+'" class="'+(S.u.pfp===i?"on":"")+'">'+av(i)+'</button>'}).join("")+'</div><button class="btn" data-a="to" data-v="body">Continue</button></div>'}
 else if(st==="body"){h='<div class="card">'+head+dots(2)+'<h2 style="margin-top:22px">Your body stats</h2><p class="sub">We use these to calculate your BMI and suggest a starting kit.</p><div class="row2"><div><label for="h">Height (cm)</label><input id="h" type="number" min="100" max="250" inputmode="numeric" value="'+(S.u.h||"")+'"></div><div><label for="w">Weight (kg)</label><input id="w" type="number" min="25" max="300" inputmode="decimal" value="'+(S.u.w||"")+'"></div></div><label for="a">Age</label><input id="a" type="number" min="10" max="99" inputmode="numeric" value="'+(S.u.a||"")+'"><div class="bmi" id="bm"></div><button class="btn" id="bn" data-a="to" data-v="goals">Continue</button></div>'}
 else if(st==="goals"){h='<div class="card">'+head+dots(3)+'<h2 style="margin-top:22px">What are your goals?</h2><p class="sub">Pick up to 3. We use them to suggest a kit.</p><div class="gg">'+GOALS.map(function(g){return'<button data-a="goal" data-v="'+g+'" class="'+((S.u.goals||[]).indexOf(g)>-1?"on":"")+'">'+g+'</button>'}).join("")+'</div><label>Workouts per week</label><div class="pills">'+["2-3","4-5","6-7"].map(function(d){return'<button data-a="days" data-v="'+d+'" class="'+((S.u.days||"2-3")===d?"on":"")+'">'+d+'</button>'}).join("")+'</div><button class="btn" id="gb" data-a="to" data-v="kits"'+((S.u.goals||[]).length?"":" disabled")+'>Continue</button></div>'}
@@ -155,12 +183,7 @@ function tl(l,v){return'<div class="t"><small>'+l+'</small><b>'+v+'</b></div>'}
 function rf(){if(S.step==='home'&&!run&&(tab==='social'||tab==='today'))view()}
 function pubSoon(){clearTimeout(pt);pt=setTimeout(pub,1500)}
 function pub(){if(!DB||S.step!=='home')return;DB.doc('players/'+UID).set(mine()).catch(function(){})}
-function conn(){if(!window.claude||!claude.use){net=0;return}
-setTimeout(function(){if(net===null){net=0;rf()}},10000);
-Promise.all([claude.use('db'),claude.use('user')]).then(function(r){if(!r[0]||!r[1])throw 0;return r[1].id().then(function(id){if(!id)throw 0;DB=r[0];UID=id;net=1;
-DB.collection('players').onSnapshot(function(s){P={};s.docs.forEach(function(d){P[d.id]=d.data()});rf()});
-DB.collection('requests').onSnapshot(function(s){RQ=s.docs.map(function(d){return Object.assign({id:d.id},d.data())});rf()});
-DB.collection('friends').onSnapshot(function(s){FR=s.docs.map(function(d){return Object.assign({id:d.id},d.data())});rf()});pubSoon()})}).catch(function(){net=0;rf()})}
+function conn(){net=0;DB=null;}
 function stat(U){var L=U.log||{},me=U===S.u,k=((me?S.kits:U.kits)||[]).filter(function(x){return x.id===(me?S.sel:U.sel)})[0],n=(L[td()]&&L[td()].d.length)?0:1,sk=0,wk=[],m=0,i,e=U.eq||{};
 while(L[dk(n)]&&L[dk(n)].d.length){sk++;n++}for(i=6;i>=0;i--)wk.push((L[dk(i)]||{d:[]}).d.length);Object.keys(L).forEach(function(d){m+=L[d].m||0});
 return{n:U.name,p:U.pfp||0,fr:e.f||0,ti:e.t||'',sc:U.tot||0,st:sk,m:m,c:U.coins||0,wk:wk,k:k?k.name:'',u:Date.now()}}
@@ -226,19 +249,94 @@ document.onmousemove=function(e){if(q)return;q=requestAnimationFrame(function(){
 function cur(){return S.kits.find(function(x){return x.id===S.sel})}
 document.addEventListener("click",function(ev){
 var t=ev.target.closest("[data-a]");if(!t)return;var a=t.dataset.a,v=t.dataset.v,k;
-if(a==="m"){S.u.name=$("#nm").value;S.mode=v;S.err="";view()}
-else if(a==="g"){S.u.g=v;document.querySelectorAll('[data-a="g"]').forEach(function(b){b.classList.toggle("on",b.dataset.v===v)})}
-else if(a==="auth"){var n=$("#nm").value.trim(),p=$("#pw").value;S.u.name=n;
-if(n.length<2)return er("Enter a name with at least 2 characters.");
-if(p.length<4)return er("Password needs at least 4 characters.");
-if(S.mode==="up"){if(!S.u.g)return er("Select your gender.");if(db[n.toLowerCase()])return er("That name is taken. Try logging in.");S.u.pass=hash(p);S.step="pfp";S.err="";view()}
-else{var r=db[n.toLowerCase()];if(!r||r.pass!==hash(p))return er("Name or password is incorrect.");S.u=r;S.kits=r.kits||mk();S.sel=r.sel||"easy";S.workout=r.workout;S.step="load";view()}}
-else if(a==="p"){S.u.pfp=+v;document.querySelectorAll('[data-a="p"]').forEach(function(b){b.classList.toggle("on",b.dataset.v===v)})}else if(a==="goal"){var gl=S.u.goals||(S.u.goals=[]),ix=gl.indexOf(v);if(ix>-1)gl.splice(ix,1);else if(gl.length<3)gl.push(v);document.querySelectorAll('[data-a="goal"]').forEach(function(b){b.classList.toggle("on",gl.indexOf(b.dataset.v)>-1)});$("#gb").disabled=!gl.length}else if(a==="days"){S.u.days=v;document.querySelectorAll('[data-a="days"]').forEach(function(b){b.classList.toggle("on",b.dataset.v===v)})}
-else if(a==="to"){S.step=v;view()}
+if(a==="m"){if($("#nm"))S.u.name=$("#nm").value;S.mode=v;S.err="";view()}
+else if(a==="g"){S.u.g=v;save();document.querySelectorAll('[data-a="g"]').forEach(function(b){b.classList.toggle("on",b.dataset.v===v)})}
+else if(a==="google"){
+ (async function(){
+  t.disabled=true;t.textContent="Connecting to Google...";
+  try{
+   var provider=new firebase.auth.GoogleAuthProvider();
+   provider.setCustomParameters({prompt:"select_account"});
+   var result=await auth.signInWithPopup(provider);
+   cloudUser=result.user;
+   var ref=firestore.collection("users").doc(cloudUser.uid);
+   var snap=await ref.get();
+   if(snap.exists){
+    S.u=snap.data()||{};
+    S.u.email=cloudUser.email||S.u.email||"";
+    S.kits=Array.isArray(S.u.kits)&&S.u.kits.length?S.u.kits:mk();
+    S.sel=S.u.sel||"easy";S.workout=S.u.workout||null;
+    S.step=S.u.name&&S.u.h&&S.u.w&&S.u.a&&S.u.kits?"load":"pfp";
+   }else{
+    S.u={name:cloudUser.displayName||((cloudUser.email||"").split("@")[0]),email:cloudUser.email||"",g:"",pfp:0};
+    S.kits=mk();S.sel="easy";S.workout=null;
+    await ref.set(Object.assign({},S.u,{createdAt:firebase.firestore.FieldValue.serverTimestamp()}));
+    S.step="pfp";
+   }
+   S.err="";view();
+  }catch(e){
+   console.error("Google sign-in failed:",e);
+   var msg=e.code==="auth/popup-closed-by-user"?"Google sign-in was cancelled.":e.code==="auth/unauthorized-domain"?"Add this website's domain in Firebase Authentication → Settings → Authorized domains.":e.code==="auth/operation-not-allowed"?"Enable Google under Firebase Authentication → Sign-in method.":(e.message||"Could not sign in with Google.");
+   er(msg);
+  }finally{if(document.body.contains(t)){t.disabled=false;t.textContent="Continue with Google";}}
+ })();
+}
+else if(a==="auth"){
+ (async function(){
+  var email=($("#em")&&$("#em").value||"").trim().toLowerCase(),p=$("#pw").value;
+  var n=S.mode==="up"?($("#nm").value||"").trim():"";
+  if(!email||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))return er("Enter a valid email address.");
+  if(p.length<6)return er("Password must be at least 6 characters.");
+  t.disabled=true;t.textContent="Please wait...";
+  try{
+   if(S.mode==="up"){
+    if(n.length<2)return er("Enter a name with at least 2 characters.");
+    if(!S.u.g)return er("Select your gender.");
+    var cred=await auth.createUserWithEmailAndPassword(email,p);
+    cloudUser=cred.user;
+    // Import this browser's previous GymFlow profile, if one exists for the same username.
+    try{
+     var legacyUsers=JSON.parse(localStorage.getItem("gymx_users")||"{}");
+     if(legacyUsers[n.toLowerCase()])S.u=Object.assign({},legacyUsers[n.toLowerCase()]);
+    }catch(ignore){}
+    delete S.u.pass;
+    S.u.name=n;S.u.email=email;
+    S.kits=Array.isArray(S.u.kits)&&S.u.kits.length?S.u.kits:S.kits;
+    S.sel=S.u.sel||S.sel;S.workout=S.u.workout||S.workout;
+    S.u.kits=S.kits;S.u.sel=S.sel;S.u.workout=S.workout;
+    await firestore.collection("users").doc(cloudUser.uid).set(Object.assign({},S.u,{createdAt:firebase.firestore.FieldValue.serverTimestamp()}));
+    S.step="pfp";S.err="";view();
+   }else{
+    var cred2=await auth.signInWithEmailAndPassword(email,p);cloudUser=cred2.user;
+    var snap=await firestore.collection("users").doc(cloudUser.uid).get();
+    if(!snap.exists)throw new Error("Your account profile was not found. Please contact support.");
+    S.u=snap.data()||{};S.u.email=email;
+    S.kits=Array.isArray(S.u.kits)&&S.u.kits.length?S.u.kits:mk();
+    S.sel=S.u.sel||"easy";S.workout=S.u.workout||null;
+    S.step="load";S.err="";view();
+   }
+  }catch(e){
+   console.error(e);
+   var messages={
+    "auth/email-already-in-use":"This email already has an account. Log in instead.",
+    "auth/invalid-email":"That email address is invalid.",
+    "auth/weak-password":"Use a stronger password with at least 6 characters.",
+    "auth/user-not-found":"No account found for that email.",
+    "auth/wrong-password":"Incorrect email or password.",
+    "auth/invalid-credential":"Incorrect email or password.",
+    "auth/too-many-requests":"Too many attempts. Try again later.",
+    "permission-denied":"Firebase database permissions are not set up yet. Complete the Firestore rules step."
+   };
+   er(messages[e.code]||e.message||"Could not sign in. Please try again.");
+  }finally{if(document.body.contains(t)){t.disabled=false;t.textContent=S.mode==="up"?"Create account":"Log in";}}
+ })();
+}
+else if(a==="p"){S.u.pfp=+v;save();document.querySelectorAll('[data-a="p"]').forEach(function(b){b.classList.toggle("on",b.dataset.v===v)})}else if(a==="goal"){var gl=S.u.goals||(S.u.goals=[]),ix=gl.indexOf(v);if(ix>-1)gl.splice(ix,1);else if(gl.length<3)gl.push(v);save();document.querySelectorAll('[data-a="goal"]').forEach(function(b){b.classList.toggle("on",gl.indexOf(b.dataset.v)>-1)});$("#gb").disabled=!gl.length}else if(a==="days"){S.u.days=v;save();document.querySelectorAll('[data-a="days"]').forEach(function(b){b.classList.toggle("on",b.dataset.v===v)})}
+else if(a==="to"){if(["body","goals","kits","home"].indexOf(v)>-1)save();S.step=v;view()}
 else if(a==="sel"){S.sel=v;kview()}
 else if(a==="new"){var id="c"+Date.now();S.kits.push({id:id,name:"My Kit",diff:"Custom",custom:true,ex:[]});S.sel=id;kview()}
 else if(a==="skip"){k=cur();k.ex[+t.dataset.i].s=!k.ex[+t.dataset.i].s;kview()}
-else if(a==="del"){cur().ex.splice(+t.dataset.i,1);kview()}
+else if(a==="del"&&t.dataset.i!==undefined){cur().ex.splice(+t.dataset.i,1);save();kview()}
 else if(a==="add"){var nn=$("#an").value.trim(),vv=+$("#av").value;if(!nn||vv<1){$("#an").focus();return}k=cur();k.ex.push({n:nn,v:vv,u:$("#au").value,pl:false,r:45,s:false});kview()}
 else if(a==="rm"){S.kits=S.kits.filter(function(x){return x.id!==S.sel});S.sel=S.kits[0].id;kview()}
 else if(a==="reset"){var f=mk().find(function(x){return x.id===S.sel});S.kits=S.kits.map(function(x){return x.id===S.sel?f:x});kview()}
@@ -261,16 +359,45 @@ else if(a==='water'){var wm=S.u.water||(S.u.water={}),c=wm[td()]||0;wm[td()]=c==
 else if(a==='wlog'){var nv=+$('#wi').value;if(nv<25||nv>300)return;var arr=(S.u.wt||[]).filter(function(q){return q.d!==td()});arr.push({d:td(),w:nv});S.u.wt=arr;S.u.w=nv;save();view()}
 else if(a==='pp'){S.u.pfp=+v;save();view()}
 else if(a==='pg'){var g2=S.u.goals||(S.u.goals=[]),q2=g2.indexOf(v);if(q2>-1){if(g2.length>1)g2.splice(q2,1)}else if(g2.length<3)g2.push(v);save();view()}
-else if(a==='del'){if(!S.cf){S.cf=1;view();return}delete db[S.u.name.toLowerCase()];try{localStorage.setItem('gymx_users',JSON.stringify(db))}catch(e){}S.cf=0;run=null;tab='today';S.u={g:'',pfp:0};S.kits=mk();S.sel='easy';S.workout=null;S.mode='up';S.step='auth';view()}
-else if(a==="out"){run=null;tab='today';S.cf=0;S.u={g:"",pfp:0};S.kits=mk();S.sel="easy";S.workout=null;S.mode="in";S.step="auth";view()}
+else if(a==='del'&&t.dataset.i===undefined){
+ if(!S.cf){S.cf=1;view();return}
+ (async function(){try{
+  var u=auth.currentUser;if(!u)throw new Error("No signed-in account.");
+  await firestore.collection("users").doc(u.uid).delete();
+  await u.delete();
+  S.cf=0;run=null;tab="today";S.u={g:"",pfp:0};S.kits=mk();S.sel="easy";S.workout=null;S.mode="up";S.step="auth";view();
+ }catch(e){console.error(e);er(e.code==="auth/requires-recent-login"?"For security, log out and log in again before deleting your account.":(e.message||"Could not delete account."));}})();
+}
+else if(a==="out"){run=null;tab='today';S.cf=0;clearTimeout(saveTimer);auth.signOut().catch(console.error);S.u={g:"",pfp:0};S.kits=mk();S.sel="easy";S.workout=null;S.mode="in";S.step="auth";view()}
 });
 function er(m){S.err=m;var e=$("#er");if(e)e.textContent=m}
 document.addEventListener("input",function(ev){var t=ev.target;
-if(t.id==="h"||t.id==="w"||t.id==="a"){S.u[t.id]=+t.value;bmi();if(S.u.h&&S.u.w&&S.u.a)S.u.bmi=bmiOf(S.u)}
+if(t.id==="h"||t.id==="w"||t.id==="a"){S.u[t.id]=+t.value;bmi();if(S.u.h&&S.u.w&&S.u.a)S.u.bmi=bmiOf(S.u);save()}
 else if(t.dataset.f){var k=cur();k.ex[+t.dataset.i][t.dataset.f]=Math.max(t.dataset.f==="v"?1:0,+t.value||0);$("#et").textContent="~"+est(k)+" min"}
 else if(t.dataset.k){cur().name=t.value}});
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&S.step==="auth"){var b=$('[data-a="auth"]');if(b)b.click()}});
-conn();view();
+auth.onAuthStateChanged(async function(user){
+ cloudUser=user;authReady=true;
+ if(user){
+  try{
+   var snap=await firestore.collection("users").doc(user.uid).get();
+   if(snap.exists){
+    S.u=snap.data()||{};S.u.email=user.email||S.u.email||"";
+    S.kits=Array.isArray(S.u.kits)&&S.u.kits.length?S.u.kits:mk();
+    S.sel=S.u.sel||"easy";S.workout=S.u.workout||null;
+    S.step=S.u.name&&S.u.h&&S.u.w&&S.u.a&&S.u.kits?"home":"pfp";
+    if(S.step==="home")S.step="load";
+   }else{
+    S.u={email:user.email||"",name:(user.email||"").split("@")[0],g:"",pfp:0};
+    S.kits=mk();S.sel="easy";S.step="pfp";
+   }
+  }catch(e){console.error("Could not load profile:",e);S.err="Could not load your cloud profile. Check Firestore rules.";S.step="auth";S.mode="in";}
+ }else{
+  S.step="auth";S.u={g:"",pfp:0};S.kits=mk();S.sel="easy";S.workout=null;
+ }
+ view();
+});
+view();
 })();
 </script>
 </body>
