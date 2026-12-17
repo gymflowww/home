@@ -43,7 +43,48 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .err{color:#fff;font-size:13px;min-height:18px;margin-top:10px;font-weight:600}
 .pills{display:flex;gap:8px}.pills button{flex:1;padding:11px;border-radius:11px;border:1px solid var(--ln);background:#050505;color:var(--mu);cursor:pointer}
 .pills button.on{background:#fff;color:#000;border-color:#fff;font-weight:700}
-body.d{align-items:flex-start;padding:26px 20px}.dash{width:100%;max-width:1020px;display:grid;grid-template-columns:180px 1fr;gap:24px}.nav{position:sticky;top:24px;align-self:start;display:flex;flex-direction:column;gap:6px}.nav .logo{margin-bottom:24px}.nav button{text-align:left;padding:11px 14px;border-radius:12px;border:1px solid transparent;background:none;color:var(--mu);cursor:pointer;font-weight:600}.nav button.on{color:#fff;border-color:var(--ln);background:linear-gradient(160deg,#1c1c1c,#0a0a0a);box-shadow:0 8px 18px #000,inset 0 1px 0 #ffffff22}.mn{display:flex;flex-direction:column;gap:16px;min-width:0}.pn{background:linear-gradient(160deg,#161616,#070707);border:1px solid var(--ln);border-radius:20px;padding:22px;box-shadow:inset 0 1px 0 #ffffff1f,0 14px 30px -10px #000}.hd{display:flex;justify-content:space-between;align-items:center;gap:12px}.hd h1{margin:2px 0 0;font-size:30px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.st{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.t{padding:14px;border:1px solid var(--ln);border-radius:14px;background:#000;box-shadow:inset 0 2px 8px #000}.t small{color:var(--mu)}.t b{display:block;font-size:26px;letter-spacing:-.03em}.rgw{position:relative;width:170px;margin:0 auto 14px}.rgw svg{width:100%;filter:drop-shadow(0 0 10px #ffffff55)}.rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.rc b{font-size:30px}.rc small{color:var(--mu)}.er{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #1c1c1c}.er[data-a]{cursor:pointer}.er.sk{opacity:.45}.ck{width:22px;height:22px;border-radius:50%;border:2px solid #555;flex:none;display:grid;place-items:center}.ck.on{background:#fff;border-color:#fff;box-shadow:0 0 12px #fff8}.ck.on::after{content:"";width:5px;height:10px;border:solid #000;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}.sm{padding:5px 9px;font-size:12px}.f1{box-shadow:0 0 0 3px #000,0 0 0 5px #fff}.f2{border-style:dashed;box-shadow:0 0 0 3px #000,0 0 0 4px #888}.f3{box-shadow:0 0 14px 4px #fff,0 0 40px #fff8}.f4{border-width:4px;box-shadow:0 0 0 3px #000,0 0 0 5px #fff,0 0 0 8px #000,0 0 0 10px #777}.er small{font-size:12px}.er .ghost+.ghost{margin-left:-4px}@media(max-width:760px){.nav button{padding:10px 2px;font-size:12px}}.wd{display:flex;gap:6px;flex-wrap:wrap}.wd button{width:28px;height:36px;border-radius:4px 4px 10px 10px;border:2px solid #555;background:none;cursor:pointer;padding:0}.wd button.on{background:#fff;border-color:#fff;box-shadow:0 0 10px #fff6}.bars{display:flex;gap:10px;height:130px}.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-size:12px;color:var(--mu)}.bars i{width:100%;background:#fff;border-radius:6px 6px 2px 2px;min-height:3px;box-shadow:0 0 10px #fff5}.bars div.tdy{color:#fff}.run{text-align:center;padding:30px 20px}.big{font-size:96px;font-weight:700;letter-spacing:-.04em;line-height:1;text-shadow:0 0 40px #fff6}.msg{padding:12px 16px;border:1px solid #fff;border-radius:12px;font-weight:600;box-shadow:0 0 20px #ffffff22}@media(max-width:760px){body.d{padding:14px}.dash{grid-template-columns:1fr;padding-bottom:84px;gap:14px}.nav{position:fixed;left:0;right:0;bottom:0;top:auto;flex-direction:row;background:#000;border-top:1px solid var(--ln);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}.nav .logo{display:none}.nav button{flex:1;text-align:center}.g2{grid-template-columns:1fr}.st{grid-template-columns:1fr 1fr}.hd h1{font-size:24px}}.gg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gg button{padding:12px 8px;border-radius:11px;border:1px solid var(--ln);background:#050505;color:var(--mu);cursor:pointer}.gg button.on{background:#fff;color:#000;border-color:#fff;font-weight:700}.fl{margin:0}.fl span{display:none;font-size:11px;color:var(--mu)}.dots{display:flex;gap:6px;margin-top:22px}.dots b{height:3px;flex:1;background:var(--ln);border-radius:3px}.dots b.on{background:#fff;box-shadow:0 0 8px #fff}
+body.d{align-items:flex-start;padding:26px 20px}.dash{width:100%;max-width:1020px;display:grid;grid-template-columns:180px 1fr;gap:24px}.nav{position:sticky;top:24px;align-self:start;display:flex;flex-direction:column;gap:6px}.nav .logo{margin-bottom:24px}.nav button{text-align:left;padding:11px 14px;border-radius:12px;border:1px solid transparent;background:none;color:var(--mu);cursor:pointer;font-weight:600}.nav button.on{color:#fff;border-color:var(--ln);background:linear-gradient(160deg,#1c1c1c,#0a0a0a);box-shadow:0 8px 18px #000,inset 0 1px 0 #ffffff22}.mn{display:flex;flex-direction:column;gap:16px;min-width:0}.pn{background:linear-gradient(160deg,#161616,#070707);border:1px solid var(--ln);border-radius:20px;padding:22px;box-shadow:inset 0 1px 0 #ffffff1f,0 14px 30px -10px #000}.hd{display:flex;justify-content:space-between;align-items:center;gap:12px}.hd h1{margin:2px 0 0;font-size:30px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.st{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.t{padding:14px;border:1px solid var(--ln);border-radius:14px;background:#000;box-shadow:inset 0 2px 8px #000}.t small{color:var(--mu)}.t b{display:block;font-size:26px;letter-spacing:-.03em}.rgw{position:relative;width:170px;margin:0 auto 14px}.rgw svg{width:100%;filter:drop-shadow(0 0 10px #ffffff55)}.rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.rc b{font-size:30px}.rc small{color:var(--mu)}.er{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #1c1c1c}.er[data-a]{cursor:pointer}.er.sk{opacity:.45}.ck{width:22px;height:22px;border-radius:50%;border:2px solid #555;flex:none;display:grid;place-items:center}.ck.on{background:#fff;border-color:#fff;box-shadow:0 0 12px #fff8}.ck.on::after{content:"";width:5px;height:10px;border:solid #000;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}.sm{padding:5px 9px;font-size:12px}.f1{box-shadow:0 0 0 3px #000,0 0 0 5px #fff}.f2{border-style:dashed;box-shadow:0 0 0 3px #000,0 0 0 4px #888}.f3{box-shadow:0 0 14px 4px #fff,0 0 40px #fff8}.f4{border-width:4px;box-shadow:0 0 0 3px #000,0 0 0 5px #fff,0 0 0 8px #000,0 0 0 10px #777}body{background:var(--bgs,#000)}.btn{background:var(--ac,#fff)}.tabs button.on,.gg button.on,.pills button.on{background:var(--ac,#fff);border-color:var(--ac,#fff)}.bar i,.bars i,.ck.on{background:var(--ac,#fff)}.ck.on{border-color:var(--ac,#fff)}.orb{background:var(--ac,#fff)}.o2{background:var(--ac2,#fff)}.rgw circle:nth-child(2){stroke:var(--ac,#fff)}
+.nav button{transition:background .3s,color .3s,box-shadow .3s}.st.s3{grid-template-columns:repeat(3,1fr)}.s3 .t b{font-size:22px}
+@keyframes up{from{opacity:0;transform:translateY(16px) scale(.98);filter:blur(5px)}}
+.mn.tx>*,.mn.tx .sc{animation:up .5s cubic-bezier(.2,.8,.2,1) both}.mn.tx>:nth-child(2){animation-delay:.06s}.mn.tx>:nth-child(3){animation-delay:.12s}.mn.tx>:nth-child(4){animation-delay:.18s}.mn.tx>:nth-child(5){animation-delay:.24s}.mn.tx .sc{animation-delay:calc(var(--i,0)*35ms)}
+@keyframes glw{to{filter:brightness(1.4)}}@keyframes tw{to{opacity:.15;transform:scale(1.04)}}@keyframes sh{to{background-position:-100% 0}}@keyframes sh2{to{background-position:200% 0}}@keyframes pt{to{background-position:0 -17px,8px -9px}}@keyframes fz{0%,92%,96%,100%{opacity:1;text-shadow:0 0 6px #9cf,0 0 18px #6af}94%{opacity:.4}98%{color:#fff;text-shadow:0 0 14px #fff,0 0 34px #8cf}}
+.av{position:relative;isolation:isolate}
+.av[class*=fr]::before{content:"";position:absolute;inset:-7px;border-radius:50%;z-index:-1;animation:sp 6s linear infinite;-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px))}
+.fr1::before{background:conic-gradient(#fff6b0,#c98a00,#fff6b0,#7a4a00,#ffe27a,#fff6b0)}.fr1{box-shadow:0 0 20px #f5b82e99}
+.fr2::before{background:conic-gradient(#fff,#7fd8ff,#fff,#c3b0ff,#9ff6ff,#fff)}.fr2{box-shadow:0 0 22px #8fe8ff99}
+.fr3::before{background:conic-gradient(#00e1ff,#0040ff,#7affff,#0040ff,#00e1ff)}.fr3{box-shadow:0 0 24px #00b4ffcc,inset 0 0 12px #00b4ff55}
+.fr4::before{background:conic-gradient(#ff3b00,#ffb300,#fff2a0,#ff3b00,#ffb300,#ff3b00);animation-duration:1.6s}.fr4{animation:glw 1.2s ease-in-out infinite alternate;box-shadow:0 0 24px #ff5a00bb}
+.fr5::before{background:conic-gradient(#1a0b4d,#7b3bff,#ff4fd8,#2fd0ff,#1a0b4d);animation-duration:9s}.fr5{box-shadow:0 0 26px #7b3bffaa}
+.fr6::before{background:conic-gradient(#f33,#fa0,#ee3,#3d6,#3cf,#93f,#f33);animation-duration:3s}.fr6{box-shadow:0 0 20px #ff4fd855}
+.fr72::before{background:conic-gradient(#fff0 0,#fff 25%,#fff0 50%);animation-duration:1.2s}
+.fr2::after,.fr5::after{content:"";position:absolute;inset:-12px;border-radius:50%;z-index:-1;background:radial-gradient(circle,#fff 1px,#0000 2px) 0 0/13px 13px;opacity:.55;animation:tw 2s ease-in-out infinite alternate;-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 10px),#000 calc(100% - 9px));mask:radial-gradient(farthest-side,#0000 calc(100% - 10px),#000 calc(100% - 9px))}
+.fx73{box-shadow:0 0 30px 6px var(--ac,#fff),0 0 80px #fff5;animation:glw 2.4s ease-in-out infinite alternate}
+.fx74::after{content:"";position:absolute;inset:-16px;border-radius:50%;z-index:-1;background:radial-gradient(circle,var(--ac,#fff) 1.4px,#0000 2.2px) 0 0/17px 17px,radial-gradient(circle,#fff 1px,#0000 1.8px) 8px 8px/17px 17px;animation:pt 3s linear infinite}
+.fx75::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,#0000 38%,#fffc 50%,#0000 62%) 200% 0/250% 100%;animation:sh 2.6s ease-in-out infinite}
+[class^=nm-]{background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh2 3s linear infinite}
+.nm-gold{background-image:linear-gradient(90deg,#8a5a00,#ffe27a,#fff6b0,#f5b82e,#8a5a00,#ffe27a);filter:drop-shadow(0 0 6px #f5b82e99)}
+.nm-anim{background-image:linear-gradient(90deg,#fff,#7fe9ff,#ff9ff3,#fff29a,#fff);animation-duration:2s}
+.nm-fire{background-image:linear-gradient(90deg,#ff2a00,#ff9d00,#fff2a0,#ff9d00,#ff2a00);filter:drop-shadow(0 0 7px #ff5a00);animation-duration:1.2s}
+.nm-bolt{background:none;color:#d8ecff;animation:fz 2.4s steps(1) infinite}
+.nm-ice{background-image:linear-gradient(90deg,#fff,#aeeaff,#4aa8ff,#aeeaff,#fff);filter:drop-shadow(0 0 6px #5fd0ff)}
+.nm-rbw{background-image:linear-gradient(90deg,#f33,#fa0,#ee3,#3d6,#3cf,#93f,#f33);animation-duration:2.2s}
+.nm-neon{background:none;color:#fff;text-shadow:0 0 4px #fff,0 0 12px #0ff,0 0 26px #0ff;animation:fz 3s steps(1) infinite}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px}.cats button{flex:none;padding:8px 14px;border-radius:20px;border:1px solid var(--ln);background:#050505;color:var(--mu);cursor:pointer;font-weight:600;transition:.25s}.cats button.on{background:var(--ac,#fff);color:#000;border-color:var(--ac,#fff);box-shadow:0 0 18px #ffffff44}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.sc{--rc:#777;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:16px 12px 14px;border-radius:18px;border:1px solid var(--rc);background:radial-gradient(circle at 50% 0,#ffffff12,transparent 60%),linear-gradient(160deg,#151515,#060606);box-shadow:0 10px 24px -8px #000,inset 0 1px 0 #ffffff1c;transition:transform .25s,box-shadow .25s}
+.sc:hover{transform:translateY(-4px);box-shadow:0 18px 30px -8px #000,0 0 22px var(--rc)}.sc.r2{--rc:#4aa8ff}.sc.r3{--rc:#b26bff}.sc.r4{--rc:#ffc84a}.sc.on{background:radial-gradient(circle at 50% 0,var(--rc),transparent 75%),linear-gradient(160deg,#151515,#060606)}
+.sc.r4::after{content:"";position:absolute;inset:0;border-radius:18px;background:linear-gradient(115deg,#0000 35%,#ffffff22 50%,#0000 65%) 200% 0/250% 100%;animation:sh 3.5s infinite;pointer-events:none}
+.sc small{color:var(--mu);font-size:12px;min-height:30px}.sc b{font-size:14px}.pv{height:64px;display:grid;place-items:center;filter:drop-shadow(0 0 8px var(--rc))}
+.sw{width:54px;height:54px;border-radius:50%}.bo{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#000;background:radial-gradient(circle at 35% 30%,#fff,hsl(var(--h),90%,55%) 45%,#000 100%);box-shadow:0 0 22px hsl(var(--h),100%,55%);animation:glw 2s ease-in-out infinite alternate}
+.pd .pn{background:radial-gradient(circle at 0 0,#ffffff18,transparent 50%),linear-gradient(160deg,#1a1a1a,#060606);border-color:#ffffff55;box-shadow:inset 0 1px 0 #ffffff33,0 0 26px -6px var(--ac,#fff),0 14px 30px -10px #000}
+.cw .er{border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin:6px 0;background:#0a0a0a;box-shadow:0 6px 14px #000}
+.gpb .rgw circle:nth-child(2){stroke:#f5b82e}.gpb .bar i,.gpb .bars i{background:linear-gradient(90deg,#8a5a00,#ffe27a,#f5b82e)}
+.apb .bar i,.apb .bars i{background-image:linear-gradient(90deg,#fff6,#fff,#fff6);background-size:200% 100%;animation:sh2 2s linear infinite}.apb .rgw circle:nth-child(2){animation:glw 1.6s ease-in-out infinite alternate}
+.spl .hd{background:radial-gradient(ellipse at 90% 50%,#ffffff2a,transparent 60%);border-radius:20px;padding:8px}
+.lvf{position:fixed;inset:0;display:grid;place-items:center;z-index:50;pointer-events:none;font-size:clamp(42px,14vw,120px);font-weight:800;letter-spacing:-.04em;text-shadow:0 0 50px var(--ac,#fff);background:radial-gradient(circle,#ffffff22,transparent 60%);animation:lv 2.2s ease both}
+@keyframes lv{0%{opacity:0;transform:scale(.6)}20%{opacity:1;transform:scale(1.05)}80%{opacity:1}100%{opacity:0;transform:scale(1.2)}}
+.cf{position:fixed;top:-14px;left:var(--x);width:8px;height:14px;background:var(--c);z-index:50;pointer-events:none;animation:fall 2.2s ease-in var(--d) both}@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.er small{font-size:12px}.er .ghost+.ghost{margin-left:-4px}@media(max-width:760px){.nav button{padding:10px 2px;font-size:12px}}.wd{display:flex;gap:6px;flex-wrap:wrap}.wd button{width:28px;height:36px;border-radius:4px 4px 10px 10px;border:2px solid #555;background:none;cursor:pointer;padding:0}.wd button.on{background:#fff;border-color:#fff;box-shadow:0 0 10px #fff6}.bars{display:flex;gap:10px;height:130px}.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-size:12px;color:var(--mu)}.bars i{width:100%;background:#fff;border-radius:6px 6px 2px 2px;min-height:3px;box-shadow:0 0 10px #fff5}.bars div.tdy{color:#fff}.run{text-align:center;padding:30px 20px}.big{font-size:96px;font-weight:700;letter-spacing:-.04em;line-height:1;text-shadow:0 0 40px #fff6}.msg{padding:12px 16px;border:1px solid #fff;border-radius:12px;font-weight:600;box-shadow:0 0 20px #ffffff22}@media(max-width:760px){body.d{padding:14px}.dash{grid-template-columns:1fr;padding-bottom:84px;gap:14px}.nav{position:fixed;left:0;right:0;bottom:0;top:auto;flex-direction:row;background:#000;border-top:1px solid var(--ln);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}.nav .logo{display:none}.nav button{flex:1;text-align:center}.g2{grid-template-columns:1fr}.st{grid-template-columns:1fr 1fr}.hd h1{font-size:24px}}.gg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gg button{padding:12px 8px;border-radius:11px;border:1px solid var(--ln);background:#050505;color:var(--mu);cursor:pointer}.gg button.on{background:#fff;color:#000;border-color:#fff;font-weight:700}.fl{margin:0}.fl span{display:none;font-size:11px;color:var(--mu)}.dots{display:flex;gap:6px;margin-top:22px}.dots b{height:3px;flex:1;background:var(--ln);border-radius:3px}.dots b.on{background:#fff;box-shadow:0 0 8px #fff}
 .pg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .pg button{aspect-ratio:1;border-radius:50%;border:2px solid var(--ln);background:radial-gradient(circle at 30% 25%,#2b2b2b,#050505);cursor:pointer;padding:12px;transition:transform .15s,border-color .15s;box-shadow:0 8px 16px #000}
 .pg button.on{border-color:#fff;transform:scale(1.08);box-shadow:0 0 0 4px #ffffff22,0 10px 24px #000}
@@ -91,11 +132,9 @@ body.d{align-items:flex-start;padding:26px 20px}.dash{width:100%;max-width:1020p
 <body>
 <div class="orb o1"></div><div class="orb o2"></div>
 <div id="app"></div>
-
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-
 <script>
 (function(){
 var $=function(s,r){return(r||document).querySelector(s)};
@@ -110,7 +149,13 @@ K("hard","Hard Strength","Hard",30,[["Push-ups",15],["Squats",25],["Reverse Lung
 K("ext","Extreme","Extreme",45,[["Squats",100],["Jumping Jacks",100],["Knee Push-ups",50],["Mountain Climbers",100],["Plank",90,"sec"]])]}
 var GOALS=["Lose weight","Build muscle","Get stronger","Boost stamina","Stay active","Improve flexibility"];var LV={"Easy":1,"Easy-Medium":2,"Medium":3,"Hard":4,"Extreme":5,"Custom":0};
 var AV=['<circle cx="24" cy="24" r="14" stroke="none"/>','<rect x="10" y="10" width="28" height="28" rx="3" stroke="none"/>','<path d="M24 8 40 38H8z" stroke="none"/>','<circle cx="24" cy="24" r="13" fill="none" stroke-width="5"/>','<rect x="8" y="12" width="8" height="24" stroke="none"/><rect x="20" y="6" width="8" height="36" stroke="none"/><rect x="32" y="18" width="8" height="18" stroke="none"/>','<path d="M20 6h8v14h14v8H28v14h-8V28H6v-8h14z" stroke="none"/>','<path d="M8 28a16 16 0 0 1 32 0z" stroke="none"/>','<path d="M24 5 43 24 24 43 5 24z" stroke="none"/>'];
-var av=function(i){return'<svg viewBox="0 0 48 48">'+AV[i]+'</svg>'};
+AV.push('<svg viewBox="0 0 48 48" style="stroke:none"><defs><linearGradient id="pc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6b0"/><stop offset=".5" stop-color="#f5b82e"/><stop offset="1" stop-color="#7a4a00"/></linearGradient></defs><path d="M6 37 4 14l11 9 9-15 9 15 11-9-2 23z" fill="url(#pc)" stroke="#fff3b0" stroke-width=".8"/><path d="M6 37h36v5H6z" fill="url(#pc)"/><path d="M9 14l6 9M24 8v18M39 14l-6 9" stroke="#7a4a00" stroke-width=".7" opacity=".6"/><circle cx="24" cy="32" r="3.2" fill="#ff2d6a"/><circle cx="13" cy="33" r="2" fill="#2ec5ff"/><circle cx="35" cy="33" r="2" fill="#35e08a"/><circle cx="4" cy="14" r="2.2" fill="#fff"/><circle cx="24" cy="8" r="2.2" fill="#fff"/><circle cx="44" cy="14" r="2.2" fill="#fff"/><path d="M9 40h30" stroke="#fff6" stroke-width=".6"/></svg>',
+'<svg viewBox="0 0 48 48" style="stroke:none"><defs><radialGradient id="pn" cx=".35" cy=".3"><stop offset="0" stop-color="#4a4f5c"/><stop offset="1" stop-color="#0b0c10"/></radialGradient></defs><circle cx="24" cy="25" r="19" fill="url(#pn)"/><path d="M5 22h38v9H5z" fill="#15171d"/><path d="M9 24h30v5H9z" fill="#f4e3c8"/><path d="M12 25.5l8 1.5-8 1.5zM36 25.5l-8 1.5 8 1.5z" fill="#111"/><circle cx="17" cy="27" r="1.8" fill="#fff"/><circle cx="31" cy="27" r="1.8" fill="#fff"/><path d="M5 17h38v4H5z" fill="#e0243a"/><path d="M43 19l4 6-5-2zM43 19l4-4-1 6z" fill="#e0243a"/><path d="M12 12q12-8 24 0" stroke="#fff3" fill="none" stroke-width=".8"/></svg>',
+'<svg viewBox="0 0 48 48" style="stroke:none"><defs><linearGradient id="pr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6edf5"/><stop offset="1" stop-color="#5b6b80"/></linearGradient></defs><path d="M24 4v6" stroke="#9fb3c8" stroke-width="2"/><circle cx="24" cy="4" r="2.4" fill="#ff3b5c"/><rect x="8" y="10" width="32" height="28" rx="7" fill="url(#pr)"/><rect x="12" y="17" width="24" height="10" rx="5" fill="#06121c"/><circle cx="19" cy="22" r="3" fill="#22e6ff"/><circle cx="29" cy="22" r="3" fill="#22e6ff"/><path d="M14 33h20" stroke="#34495e" stroke-width="2"/><path d="M17 31v4M21 31v4M25 31v4M29 31v4" stroke="#34495e" stroke-width="1"/><rect x="3" y="18" width="5" height="10" rx="2" fill="#8da2b8"/><rect x="40" y="18" width="5" height="10" rx="2" fill="#8da2b8"/><circle cx="11" cy="13" r="1" fill="#34495e"/><circle cx="37" cy="13" r="1" fill="#34495e"/></svg>',
+'<svg viewBox="0 0 48 48" style="stroke:none"><defs><radialGradient id="pk" cx=".4" cy=".35"><stop offset="0" stop-color="#ffc27a"/><stop offset="1" stop-color="#c2641a"/></radialGradient></defs><path d="M6 6l12 8H30L42 6v20H6z" fill="#c2641a"/><ellipse cx="24" cy="28" rx="19" ry="16" fill="url(#pk)"/><path d="M9 10l7 5-7 4zM39 10l-7 5 7 4z" fill="#ff9fb0"/><ellipse cx="16" cy="25" rx="3.4" ry="4.2" fill="#fff"/><ellipse cx="32" cy="25" rx="3.4" ry="4.2" fill="#fff"/><ellipse cx="16" cy="25" rx="1.4" ry="3.6" fill="#2e9b4a"/><ellipse cx="32" cy="25" rx="1.4" ry="3.6" fill="#2e9b4a"/><path d="M22 32h4l-2 2.5z" fill="#ff7b95"/><path d="M24 34.5q-3 3-6 1M24 34.5q3 3 6 1" stroke="#5a2b0a" fill="none" stroke-width=".8"/><path d="M2 30l11 1M2 34l11-1M46 30l-11 1M46 34l-11-1" stroke="#fff" stroke-width=".7"/><path d="M19 17l1 4M24 15v5M29 17l-1 4" stroke="#7a3a0a" stroke-width="1.2"/></svg>',
+'<svg viewBox="0 0 48 48" style="stroke:none"><defs><linearGradient id="pd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5dff9a"/><stop offset="1" stop-color="#0b6b3a"/></linearGradient></defs><path d="M8 4q4 10 8 11M40 4q-4 10-8 11" stroke="#f3e6c4" stroke-width="3.5" fill="none"/><path d="M24 7l10 4 9 14-6 14H17L11 25l9-14z" fill="url(#pd)"/><path d="M16 14l-8 3 3 8zM32 14l8 3-3 8z" fill="#0b6b3a"/><path d="M15 25q4-5 8-1zM33 25q-4-5-8-1z" fill="#ffd23a"/><circle cx="19" cy="24.6" r="1.1" fill="#d00"/><circle cx="29" cy="24.6" r="1.1" fill="#d00"/><path d="M21 15l3 4 3-4" fill="#0b6b3a"/><ellipse cx="24" cy="36" rx="8" ry="5" fill="#0d8a4a"/><circle cx="21" cy="35" r="1" fill="#04331b"/><circle cx="27" cy="35" r="1" fill="#04331b"/><path d="M20 40l2-3 2 3 2-3 2 3" stroke="#fff" stroke-width=".8" fill="none"/><path d="M14 20l2 3M34 20l-2 3M18 30l2 2M30 30l-2 2" stroke="#7dffb0" stroke-width=".8"/></svg>',
+'<svg viewBox="0 0 48 48" style="stroke:none"><defs><radialGradient id="ps" cx=".4" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#a9adb8"/></radialGradient></defs><path d="M24 4C12 4 6 12 6 22c0 6 3 9 7 11v8h22v-8c4-2 7-5 7-11C42 12 36 4 24 4z" fill="url(#ps)"/><ellipse cx="16" cy="24" rx="5.5" ry="6.5" fill="#12081f"/><ellipse cx="32" cy="24" rx="5.5" ry="6.5" fill="#12081f"/><circle cx="16" cy="25" r="2.4" fill="#b44cff"/><circle cx="32" cy="25" r="2.4" fill="#b44cff"/><path d="M24 29l-3.5 6h7z" fill="#12081f"/><path d="M17 41v-6M21 41v-5M27 41v-5M31 41v-6" stroke="#12081f" stroke-width="1.4"/><path d="M12 12q4-5 10-5" stroke="#fff" stroke-width="1" opacity=".7" fill="none"/></svg>');
+var av=function(i){if(i>7)return AV[i];return'<svg viewBox="0 0 48 48"><defs><radialGradient id="ag" cx=".3" cy=".25" r=".9"><stop offset="0" style="stop-color:var(--a1,#fff)"/><stop offset=".55" style="stop-color:var(--a2,#9a9a9a)"/><stop offset="1" stop-color="#2a2a2a"/></radialGradient></defs><circle cx="24" cy="24" r="22.5" fill="none" stroke="#fff3" stroke-width=".6"/><circle cx="24" cy="24" r="19" fill="none" stroke="#fff1" stroke-width=".5" stroke-dasharray="1.5 2"/><g fill="url(#ag)" stroke="#fff" stroke-opacity=".7" style="filter:drop-shadow(0 1.5px 1.5px #000)">'+AV[i]+'</g><ellipse cx="17" cy="15" rx="6" ry="2.4" fill="#fff" opacity=".28" transform="rotate(-32 17 15)"/></svg>'};
 var db={};
 var firebaseConfig={
  apiKey:"AIzaSyBoAmLE9ooT_7WyGsFgL-FrMjM6HsMLeEI",
@@ -122,9 +167,7 @@ var firebaseConfig={
  measurementId:"G-QQY4LPQ18Y"
 };
 firebase.initializeApp(firebaseConfig);
-var auth=firebase.auth();
-var firestore=firebase.firestore();
-var cloudUser=null,saveTimer=null,authReady=false;
+var auth=firebase.auth(),firestore=firebase.firestore(),cloudUser=null,saveTimer=null,authFlowBusy=false;
 var last="",S={step:"auth",mode:"up",u:{g:"",pfp:0},kits:mk(),sel:"easy",err:"",workout:null};
 function save(){
  if(!S.u.name||!auth.currentUser)return;
@@ -145,7 +188,7 @@ function rec(u){var b=bmiOf(u),g=u.goals||[],i=(b>=30||u.a>=55)?0:b>=25?1:2;if(i
 function dots(n){var s="";for(var i=1;i<=5;i++)s+='<b class="'+(i<=n?"on":"")+'"></b>';return'<div class="dots">'+s+'</div>'}
 var head='<div class="logo"><i></i>GymFlow</div>';
 function view(){
-var a=$("#app"),st=S.step,h;if(st==="home"){document.body.classList.add("d");conn();if(last!==st)pubSoon();dash();last=st;return}document.body.classList.remove("d");
+var a=$("#app"),st=S.step,h;if(st==="home"){document.body.classList.add("d");if(last!==st)pubSoon();dash();last=st;return}document.body.classList.remove("d");clr();
 if(st==="auth"){var up=S.mode==="up";
 h='<div class="card">'+head+'<h1>'+(up?"Build your body.":"Welcome back.")+'</h1><p class="sub">'+(up?"Create your account to get a plan that fits you.":"Log in to pick up where you left off.")+'</p>'+
 '<div class="tabs"><button data-a="m" data-v="up" class="'+(up?"on":"")+'">Sign up</button><button data-a="m" data-v="in" class="'+(up?"":"on")+'">Log in</button></div>'+
@@ -153,8 +196,8 @@ h='<div class="card">'+head+'<h1>'+(up?"Build your body.":"Welcome back.")+'</h1
 '<label for="em">Email</label><input id="em" type="email" autocomplete="email" maxlength="120" value="'+esc(S.u.email||"")+'">'+
 '<label for="pw">Password</label><input id="pw" type="password" autocomplete="'+(up?"new-password":"current-password")+'">'+
 (up?'<label>Gender</label><div class="pills">'+["Male","Female","Other"].map(function(g){return'<button data-a="g" data-v="'+g+'" class="'+(S.u.g===g?"on":"")+'">'+g+'</button>'}).join("")+'</div>':"")+
-'<div class="err" id="er">'+esc(S.err)+'</div><button class="btn" data-a="auth">'+(up?"Create account":"Log in")+'</button><div style="display:flex;align-items:center;gap:12px;margin:16px 0;color:var(--mu);font-size:12px"><span style="height:1px;background:var(--bd);flex:1"></span>OR<span style="height:1px;background:var(--bd);flex:1"></span></div><button class="ghost" style="width:100%;margin:0" data-a="google">Continue with Google</button></div>'}
-else if(st==="pfp"){h='<div class="card">'+head+dots(1)+'<h2 style="margin-top:22px">Pick your profile picture</h2><p class="sub">You can change it later.</p><div class="pg">'+AV.map(function(_,i){return'<button data-a="p" data-v="'+i+'" aria-label="Avatar '+(i+1)+'" class="'+(S.u.pfp===i?"on":"")+'">'+av(i)+'</button>'}).join("")+'</div><button class="btn" data-a="to" data-v="body">Continue</button></div>'}
+'<div class="err" id="er">'+esc(S.err)+'</div><button class="btn" data-a="auth">'+(up?"Create account":"Log in")+'</button></div>'}
+else if(st==="pfp"){h='<div class="card">'+head+dots(1)+'<h2 style="margin-top:22px">Pick your profile picture</h2><p class="sub">You can change it later.</p><div class="pg">'+AV.slice(0,8).map(function(_,i){return'<button data-a="p" data-v="'+i+'" aria-label="Avatar '+(i+1)+'" class="'+(S.u.pfp===i?"on":"")+'">'+av(i)+'</button>'}).join("")+'</div><button class="btn" data-a="to" data-v="body">Continue</button></div>'}
 else if(st==="body"){h='<div class="card">'+head+dots(2)+'<h2 style="margin-top:22px">Your body stats</h2><p class="sub">We use these to calculate your BMI and suggest a starting kit.</p><div class="row2"><div><label for="h">Height (cm)</label><input id="h" type="number" min="100" max="250" inputmode="numeric" value="'+(S.u.h||"")+'"></div><div><label for="w">Weight (kg)</label><input id="w" type="number" min="25" max="300" inputmode="decimal" value="'+(S.u.w||"")+'"></div></div><label for="a">Age</label><input id="a" type="number" min="10" max="99" inputmode="numeric" value="'+(S.u.a||"")+'"><div class="bmi" id="bm"></div><button class="btn" id="bn" data-a="to" data-v="goals">Continue</button></div>'}
 else if(st==="goals"){h='<div class="card">'+head+dots(3)+'<h2 style="margin-top:22px">What are your goals?</h2><p class="sub">Pick up to 3. We use them to suggest a kit.</p><div class="gg">'+GOALS.map(function(g){return'<button data-a="goal" data-v="'+g+'" class="'+((S.u.goals||[]).indexOf(g)>-1?"on":"")+'">'+g+'</button>'}).join("")+'</div><label>Workouts per week</label><div class="pills">'+["2-3","4-5","6-7"].map(function(d){return'<button data-a="days" data-v="'+d+'" class="'+((S.u.days||"2-3")===d?"on":"")+'">'+d+'</button>'}).join("")+'</div><button class="btn" id="gb" data-a="to" data-v="kits"'+((S.u.goals||[]).length?"":" disabled")+'>Continue</button></div>'}
 else if(st==="kits"){h='<div class="card wide">'+head+dots(4)+'<h2 style="margin-top:22px">Choose your workout kit</h2><p class="sub">Pick one, edit it, or build your own. You can switch kits any time.</p><div class="kits" id="kk"></div></div>'}
@@ -174,8 +217,8 @@ function amt(e){return e.v+(e.u==='sec'?' sec':' reps'+(e.pl?' per leg':''))}
 function lg(){var L=S.u.log||(S.u.log={});return L[td()]||(L[td()]={d:[],m:0})}
 function mark(i){var t=lg();if(t.d.indexOf(i)<0){t.d.push(i);pay(i)}save()}
 function tick(){clearInterval(iv);if(!run||run.t==null)return;iv=setInterval(function(){if(!run){clearInterval(iv);return}run.t--;var e=$('#rt');if(e)e.textContent=run.t;if(run.t<=0)adv(false)},1000)}
-function adv(sk){var w=S.workout,ac=actv(),i=ac[run.i];if(run.ph==='work'){if(!sk)mark(i);if(run.i>=ac.length-1)return fin();if(!sk&&w[i].r>0){run.ph='rest';run.t=w[i].r;view();tick();return}}run.i++;run.ph='work';var n=w[ac[run.i]];run.t=n.u==='sec'?n.v:null;view();tick()}
-function fin(){clearInterval(iv);lg().m+=Math.max(1,Math.round((Date.now()-run.t0)/60000));run=null;var bn=S.u.bonus!==td();if(bn){S.u.coins=(S.u.coins||0)+25;S.u.bonus=td()}S.msg='Workout complete. Nice work.'+(bn?' +$25 bonus.':'');save();view()}
+function adv(sk){snd(660);var w=S.workout,ac=actv(),i=ac[run.i];if(run.ph==='work'){if(!sk)mark(i);if(run.i>=ac.length-1)return fin();if(!sk&&w[i].r>0){run.ph='rest';run.t=w[i].r;view();tick();return}}run.i++;run.ph='work';var n=w[ac[run.i]];run.t=n.u==='sec'?n.v:null;view();tick()}
+function fin(){clearInterval(iv);lg().m+=Math.max(1,Math.round((Date.now()-run.t0)/60000));run=null;var bn=S.u.bonus!==td();if(bn){S.u.coins=(S.u.coins||0)+25;S.u.bonus=td()}if(bn&&own(118))S.u.coins+=15;S.msg=(S.msg?S.msg+' ':'')+'Workout complete. Nice work.'+(bn?' +$25 bonus.':'');conf();snd(880);save();view()}
 var SHOP=[{id:'f1',t:'f',n:'Halo ring',pr:100},{id:'f2',t:'f',n:'Dashed orbit',pr:200},{id:'f3',t:'f',n:'Pulse glow',pr:350},{id:'f4',t:'f',n:'Double ring',pr:500},{id:'t1',t:'t',n:'Rookie',pr:50},{id:'t2',t:'t',n:'Iron Will',pr:150},{id:'t3',t:'t',n:'Machine',pr:300},{id:'t4',t:'t',n:'Legend',pr:800}];
 var DB=null,UID=null,net=null,P={},RQ=[],FR=[],sub='lb',sel=null,pt;
 function pay(i){var U=S.u,P2=U.paid||(U.paid={}),a=P2[td()]||(P2[td()]=[]);if(a.indexOf(i)>-1)return;a.push(i);U.coins=(U.coins||0)+10;U.tot=(U.tot||0)+1}
@@ -183,23 +226,19 @@ function avh(p,f,s){p=+p;if(!(p>=0&&p<8))p=0;return'<div class="av f'+((+f)||0)+
 function tl(l,v){return'<div class="t"><small>'+l+'</small><b>'+v+'</b></div>'}
 function rf(){if(S.step==='home'&&!run&&(tab==='social'||tab==='today'))view()}
 function pubSoon(){clearTimeout(pt);pt=setTimeout(pub,1500)}
-function pub(){if(!DB||!UID||S.step!=='home'||!auth.currentUser)return;var x=mine();var safe={n:String(x.n||'Player').slice(0,24),p:+x.p||0,fr:+x.fr||0,ti:String(x.ti||'').slice(0,24),sc:+x.sc||0,st:+x.st||0,m:+x.m||0,wk:Array.isArray(x.wk)?x.wk.slice(0,7):[],k:String(x.k||'').slice(0,32),updatedAt:firebase.firestore.FieldValue.serverTimestamp()};DB.collection('players').doc(UID).set(safe,{merge:true}).catch(function(e){console.error('Public profile sync failed:',e)})}
+function pub(){if(!DB||!UID||S.step!=="home"||!auth.currentUser)return;var x=mine();var safe={n:String(x.n||"Player").slice(0,24),p:+x.p||0,fr:+x.fr||0,ti:String(x.ti||"").slice(0,24),sc:+x.sc||0,st:+x.st||0,m:+x.m||0,wk:Array.isArray(x.wk)?x.wk.slice(0,7):[],k:String(x.k||"").slice(0,32),updatedAt:firebase.firestore.FieldValue.serverTimestamp()};DB.collection("players").doc(UID).set(safe,{merge:true}).catch(function(e){console.error("Public profile sync failed:",e)})}
 function conn(){
  if(!auth.currentUser)return;var id=auth.currentUser.uid;if(UID===id&&DB)return;
  UID=id;DB=firestore;net=1;
  if(window._gymSocialUnsubs)window._gymSocialUnsubs.forEach(function(f){try{f()}catch(e){}});
  window._gymSocialUnsubs=[];
- function refresh(){if(S.step==='home'&&tab==='social')view()}
- window._gymSocialUnsubs.push(DB.collection('players').orderBy('sc','desc').limit(100).onSnapshot(function(q){P={};q.forEach(function(d){P[d.id]=d.data()||{}});net=1;refresh()},function(e){console.error('Leaderboard load failed:',e);net=0;refresh()}));
- window._gymSocialUnsubs.push(DB.collection('friendRequests').where('to','==',UID).onSnapshot(function(q){var a=[];q.forEach(function(d){var x=d.data()||{};a.push({a:x.from,b:x.to,id:d.id})});RQ=RQ.filter(function(x){return x.b!==UID}).concat(a);refresh()},function(e){console.error('Incoming requests failed:',e)}));
- window._gymSocialUnsubs.push(DB.collection('friendRequests').where('from','==',UID).onSnapshot(function(q){var a=[];q.forEach(function(d){var x=d.data()||{};a.push({a:x.from,b:x.to,id:d.id})});RQ=RQ.filter(function(x){return x.a!==UID}).concat(a);refresh()},function(e){console.error('Outgoing requests failed:',e)}));
- window._gymSocialUnsubs.push(DB.collection('friendships').where('users','array-contains',UID).onSnapshot(function(q){FR=[];q.forEach(function(d){var x=d.data()||{};FR.push({a:x.a,b:x.b,id:d.id})});refresh()},function(e){console.error('Friends load failed:',e)}));
+ function refresh(){if(S.step==="home"&&tab==="social")view()}
+ window._gymSocialUnsubs.push(DB.collection("players").orderBy("sc","desc").limit(100).onSnapshot(function(q){P={};q.forEach(function(d){P[d.id]=d.data()||{}});net=1;refresh()},function(e){console.error("Leaderboard load failed:",e);net=0;refresh()}));
+ window._gymSocialUnsubs.push(DB.collection("friendRequests").where("to","==",UID).onSnapshot(function(q){var a=[];q.forEach(function(d){var x=d.data()||{};a.push({a:x.from,b:x.to,id:d.id})});RQ=RQ.filter(function(x){return x.b!==UID}).concat(a);refresh()},function(e){console.error("Incoming requests failed:",e)}));
+ window._gymSocialUnsubs.push(DB.collection("friendRequests").where("from","==",UID).onSnapshot(function(q){var a=[];q.forEach(function(d){var x=d.data()||{};a.push({a:x.from,b:x.to,id:d.id})});RQ=RQ.filter(function(x){return x.a!==UID}).concat(a);refresh()},function(e){console.error("Outgoing requests failed:",e)}));
+ window._gymSocialUnsubs.push(DB.collection("friendships").where("users","array-contains",UID).onSnapshot(function(q){FR=[];q.forEach(function(d){var x=d.data()||{};FR.push({a:x.a,b:x.b,id:d.id})});refresh()},function(e){console.error("Friends load failed:",e)}));
  pubSoon();
 }
-function reqFriend(other){if(!DB||!UID||other===UID)return Promise.reject(new Error('Please sign in first.'));return DB.collection('friendRequests').doc(UID+'_'+other).set({from:UID,to:other,createdAt:firebase.firestore.FieldValue.serverTimestamp()})}
-function acceptFriend(other){if(!DB||!UID)return Promise.reject(new Error('Please sign in first.'));var requestId=other+'_'+UID,pair=[other,UID].sort(),friendId=pair.join('_'),batch=DB.batch();batch.set(DB.collection('friendships').doc(friendId),{a:pair[0],b:pair[1],other:other,requestId:requestId,users:pair,createdAt:firebase.firestore.FieldValue.serverTimestamp()});batch.delete(DB.collection('friendRequests').doc(requestId));return batch.commit()}
-function declineFriend(other){return DB.collection('friendRequests').doc(other+'_'+UID).delete()}
-function removeFriend(other){return DB.collection('friendships').doc([UID,other].sort().join('_')).delete()}
 function stat(U){var L=U.log||{},me=U===S.u,k=((me?S.kits:U.kits)||[]).filter(function(x){return x.id===(me?S.sel:U.sel)})[0],n=(L[td()]&&L[td()].d.length)?0:1,sk=0,wk=[],m=0,i,e=U.eq||{};
 while(L[dk(n)]&&L[dk(n)].d.length){sk++;n++}for(i=6;i>=0;i--)wk.push((L[dk(i)]||{d:[]}).d.length);Object.keys(L).forEach(function(d){m+=L[d].m||0});
 return{n:U.name,p:U.pfp||0,fr:e.f||0,ti:e.t||'',sc:U.tot||0,st:sk,m:m,c:U.coins||0,wk:wk,k:k?k.name:'',u:Date.now()}}
@@ -208,40 +247,103 @@ function roster(){var o=[],me=Object.assign({id:DB?UID:'me'},mine());
 if(DB)Object.keys(P).forEach(function(k){if(k!==UID)o.push(Object.assign({id:k},P[k]))});
 else Object.keys(db).forEach(function(k){var u=db[k];if(u&&k!==S.u.name.toLowerCase())o.push(Object.assign({id:'l'+k},stat(u)))});
 o.push(me);return o.sort(function(a,b){return(+b.sc||0)-(+a.sc||0)||(+b.st||0)-(+a.st||0)})}
-function who(id,btns){var x=P[id]||{};return'<div class="er">'+avh(x.p,x.fr,40)+'<span style="flex:1;min-width:0">'+esc(x.n||'Player')+'<small style="display:block;color:var(--mu)">'+esc(x.ti||'')+'</small></span>'+btns+'</div>'}
+function who(id,btns){var x=P[id]||{};return'<div class="er">'+avh(x.p,x.fr,40)+'<span style="flex:1;min-width:0">'+nm(x.n||'Player',x.fr)+'<small style="display:block;color:var(--mu)">'+esc(x.ti||'')+'</small></span>'+btns+'</div>'}
 function det(id){var x=P[id]||{},w=(x.wk||[]).map(Number),mx=Math.max.apply(0,w.concat(1));
-return'<div class="pn"><div style="display:flex;gap:14px;align-items:center">'+avh(x.p,x.fr,56)+'<div style="flex:1;min-width:0"><h2 style="margin:0">'+esc(x.n||'Player')+'</h2><p class="sub" style="margin:0">'+esc(x.ti||'')+' '+esc(x.k||'')+'</p></div><button class="ghost sm" data-a="close">Close</button></div><div class="st" style="margin:16px 0">'+tl('Streak',+x.st||0)+tl('Exercises',+x.sc||0)+tl('Minutes',+x.m||0)+'</div><div class="bars">'+w.map(function(c,i){var d=new Date();d.setDate(d.getDate()-(6-i));return'<div><i style="height:'+c/mx*100+'%"></i>'+d.toLocaleDateString(undefined,{weekday:'narrow'})+'</div>'}).join('')+'</div></div>'}
+return'<div class="pn"><div style="display:flex;gap:14px;align-items:center">'+avh(x.p,x.fr,56)+'<div style="flex:1;min-width:0"><h2 style="margin:0">'+nm(x.n||'Player',x.fr)+'</h2><p class="sub" style="margin:0">'+esc(x.ti||'')+' '+esc(x.k||'')+'</p></div><button class="ghost sm" data-a="close">Close</button></div><div class="st" style="margin:16px 0">'+tl('Streak',+x.st||0)+tl('Exercises',+x.sc||0)+tl('Minutes',+x.m||0)+tl('Balance','$'+(+x.c||0))+'</div><div class="bars">'+w.map(function(c,i){var d=new Date();d.setDate(d.getDate()-(6-i));return'<div><i style="height:'+c/mx*100+'%"></i>'+d.toLocaleDateString(undefined,{weekday:'narrow'})+'</div>'}).join('')+'</div></div>'}
 function social(){var R=roster(),inc=RQ.filter(function(r){return r.b===UID}),
 isF=function(id){return FR.some(function(f){return(f.a===UID&&f.b===id)||(f.a===id&&f.b===UID)})},
 hasR=function(a,b){return RQ.some(function(r){return r.a===a&&r.b===b})},
 fl=FR.filter(function(f){return f.a===UID||f.b===UID}).map(function(f){return f.a===UID?f.b:f.a}),b,body;
-if(sub==='lb'){body='<div class="pn">'+(DB?'':'<p class="sub">Connecting to the shared leaderboard...</p>')+R.map(function(x,i){var id=x.id,me=id===UID||id==='me';b=!DB||me?(me?'<small>You</small>':''):isF(id)?'<button class="ghost sm" data-a="view" data-v="'+esc(id)+'">Stats</button>':hasR(UID,id)?'<small>Requested</small>':hasR(id,UID)?'<button class="ghost sm" data-a="acc" data-v="'+esc(id)+'">Accept</button>':'<button class="ghost sm" data-a="req" data-v="'+esc(id)+'">Add friend</button>';return'<div class="er"><b style="width:24px;color:var(--mu)">'+(i+1)+'</b>'+avh(x.p,x.fr,40)+'<span style="flex:1;min-width:0">'+esc(x.n||'Player')+(me?' (you)':'')+'<small style="display:block;color:var(--mu)">'+esc(x.ti||'Rookie')+', '+(+x.sc||0)+' exercises, '+(+x.st||0)+' day streak</small></span>'+b+'</div>'}).join('')+'</div>'}
-else if(!DB){body='<div class="pn"><p class="sub">Connecting to your friends...</p></div>'}
+if(sub==='lb'){body='<div class="pn">'+(DB?'':'<p class="sub">'+(net===null?'Connecting to the shared leaderboard...':'Friends and the shared leaderboard need this page opened while signed in to claude.ai. Showing accounts on this device.')+'</p>')+R.map(function(x,i){var id=x.id,me=id===UID||id==='me';b=!DB||me?(me?'<small>You</small>':''):isF(id)?'<button class="ghost sm" data-a="view" data-v="'+esc(id)+'">Stats</button>':hasR(UID,id)?'<small>Requested</small>':hasR(id,UID)?'<button class="ghost sm" data-a="acc" data-v="'+esc(id)+'">Accept</button>':'<button class="ghost sm" data-a="req" data-v="'+esc(id)+'">Add friend</button>';return'<div class="er"><b style="width:24px;color:var(--mu)">'+(i+1)+'</b>'+avh(x.p,x.fr,40)+'<span style="flex:1;min-width:0">'+nm(x.n||'Player',x.fr)+(me?' (you)':'')+'<small style="display:block;color:var(--mu)">'+esc(x.ti||'Rookie')+', '+(+x.sc||0)+' exercises, '+(+x.st||0)+' day streak</small></span>'+b+'</div>'}).join('')+'</div>'}
+else if(!DB){body='<div class="pn"><p class="sub">Friends need this page opened while signed in to claude.ai.</p></div>'}
 else{body=(sel&&P[sel]?det(sel):'')+'<div class="pn"><h2>Requests</h2>'+(inc.length?inc.map(function(r){return who(r.a,'<button class="ghost sm" data-a="acc" data-v="'+esc(r.a)+'">Accept</button><button class="ghost sm" data-a="dec" data-v="'+esc(r.a)+'">Decline</button>')}).join(''):'<p class="sub">No pending requests.</p>')+'</div><div class="pn"><h2>Your friends</h2>'+(fl.length?fl.map(function(id){return who(id,'<button class="ghost sm" data-a="view" data-v="'+esc(id)+'">Stats</button><button class="ghost sm" data-a="unf" data-v="'+esc(id)+'">Remove</button>')}).join(''):'<p class="sub">No friends yet. Add people from the leaderboard.</p>')+'</div>'}
 return'<div class="hd"><h1>Social</h1></div><div class="tabs" style="margin:0"><button data-a="sub" data-v="lb" class="'+(sub==='lb'?'on':'')+'">Leaderboard</button><button data-a="sub" data-v="fr" class="'+(sub==='fr'?'on':'')+'">Friends'+(inc.length?' ('+inc.length+')':'')+'</button></div>'+body}
 function shop(){var U=S.u,inv=U.inv||[],eq=U.eq||{};
 return'<div class="hd"><div><h1>Shop</h1><p class="sub" style="margin:0">Spend what you earn on frames and titles.</p></div><div class="t"><small>Balance</small><b>$'+(U.coins||0)+'</b></div></div><div class="g2">'+[['f','Avatar frames'],['t','Titles']].map(function(g){return'<div class="pn"><h2>'+g[1]+'</h2>'+SHOP.filter(function(x){return x.t===g[0]}).map(function(x){var own=inv.indexOf(x.id)>-1,on=g[0]==='f'?eq.f===+x.id.slice(1):eq.t===x.n;return'<div class="er">'+(g[0]==='f'?avh(U.pfp,+x.id.slice(1),40):'')+'<span style="flex:1">'+x.n+'<small style="display:block;color:var(--mu)">'+(own?'Owned':'$'+x.pr)+'</small></span><button class="ghost sm" data-a="buy" data-v="'+x.id+'"'+(!own&&(U.coins||0)<x.pr?' disabled':'')+'>'+(on?'Unequip':own?'Equip':'Buy')+'</button></div>'}).join('')+'</div>'}).join('')+'</div>'}
+var NM='Gold Profile Frame|Diamond Profile Frame|Neon Blue Frame|Fire Frame|Galaxy Frame|Rainbow Frame|Crown Avatar|Ninja Avatar|Robot Avatar|Cat Avatar|Dragon Avatar|Skull Avatar|Golden Username|Animated Username|VIP Badge|Midnight Glass|Aurora|Cyberpunk|Minimal White|Galaxy|Crimson|Ocean Blue|Sunset|Forest|Neon City|Dark Academia|Matrix|Frozen Ice|Lava World|Royal Gold|2x XP Booster|3x XP Booster|Double XP Weekend|24-Hour XP Boost|7-Day XP Boost|Workout XP Boost|Streak XP Boost|Bonus Mission XP|Daily XP Bonus|Legendary XP Boost|Streak Freeze|Double Streak Shield|Streak Repair|Golden Streak|Streak Protector|3-Day Streak Saver|Weekly Streak Shield|Streak Flame|Streak Crown|Eternal Streak Badge|Early Bird|Night Owl|Iron Warrior|Beast Mode|Consistency King|7-Day Champion|30-Day Champion|Century Club|Legendary Lifter|Perfect Week|No Excuses|First Workout|XP Collector|Level Master|Ultimate Athlete|Fire Username Effect|Lightning Username Effect|Ice Username Effect|Rainbow Username Effect|Golden Username Effect|Neon Username Effect|Animated Avatar Border|Glowing Profile|Particle Effect|Diamond Shine|Common Mystery Box|Rare Mystery Box|Epic Mystery Box|Legendary Mystery Box|Golden Mystery Box|XP Mystery Box|Avatar Mystery Box|Theme Mystery Box|Random Badge Box|Ultimate Mystery Box|Bronze Trophy|Silver Trophy|Gold Trophy|Diamond Trophy|Legendary Trophy|Fitness Champion|Weekly Champion|Monthly Champion|XP Champion|Hall of Fame Trophy|Custom Workout Sound|Victory Animation|Level-Up Animation|Custom App Icon|Premium Dashboard|Golden Progress Bar|Animated Progress Bar|Custom Workout Cards|Profile Spotlight|Exclusive Store Access|Cyber Warrior Outfit|Shadow Fighter Outfit|Golden Athlete Outfit|Ice Warrior Outfit|Flame Warrior Outfit|Galaxy Explorer Outfit|Neon Runner Outfit|Samurai Outfit|Royal Champion Outfit|Phantom Outfit|Random XP Drop|Bonus Daily Reward|Extra Daily Mission|Custom Mission Slot|Exclusive Legendary Title'.split('|'),
+PR='150,400,250,300,500,700,800,500,600,400,900,700,350,450,550,200,250,300,150,350,250,250,300,250,350,300,400,300,350,500,100,250,200,150,500,200,250,120,100,600,80,150,120,300,100,200,250,300,500,900,100,100,200,250,300,200,400,500,700,350,300,80,250,450,900,300,350,300,400,300,350,400,450,500,600,100,250,500,900,1200,400,500,500,300,2000,300,500,800,1200,2000,1000,600,800,700,3000,200,300,300,250,600,400,400,350,300,1000,500,500,600,500,500,600,500,700,800,700,150,100,300,400,1000'.split(',').map(Number),
+B=[1,16,31,41,51,66,76,86,96,106,116,121],CATN=['Profile','Themes','XP boosts','Streaks','Badges','Effects','Mystery','Trophies','Special','Outfits','Extras'],shc=0,lk2='',
+TH='#9db4ff/#3a4a7a,#5dffc4/#a45dff,#ff2bd6/#19e3ff,#ffffff/#666666,#9a7bff/#ff6bd1,#ff3040/#7a0010,#35b6ff/#0a4f9c,#ff8a3d/#ff3d8b,#5ee27a/#1d6b3a,#f6ff3d/#ff2e93,#d4b483/#6b4a2f,#39ff6a/#0b5d1e,#bff3ff/#5aa9ff,#ff6a1a/#ffd000,#ffd34d/#a86b00'.split(',').map(function(x){return x.split('/')}),
+OU='#22e6ff/#7a2cff,#9aa0b4/#2b2f3d,#ffe27a/#b87800,#d8f7ff/#3a8fd8,#ffd060/#e02a00,#e0b3ff/#3b1a8a,#b6ff3d/#00a86b,#ff8a8a/#8a0f1f,#ffc2f0/#6a2bb3,#f2f4ff/#5a4a8a'.split(',').map(function(x){return x.split('/')}),
+BS='2:3,3:1,2:48,2:24,2:168,2:1,1.5:72,x100,x50,5:.5'.split(','),FZ={41:1,42:2,43:1,45:1,46:3,47:7},NS={13:'gold',14:'anim',66:'fire',67:'bolt',68:'ice',69:'rbw',70:'gold',71:'neon'},
+TC=['#cd7f32','#cfd8dc','#ffd54a','#aef0ff','#c27bff','#ff7a3d','#3de0b4','#5aa0ff','#ff4fa0','#fff3a8'],
+SD={96:'Chimes on every exercise',97:'Confetti when you finish',98:'Big flash on level up',99:'Gold tab icon',100:'Glass panels everywhere',101:'Gold progress ring and bars',102:'Shimmering progress',103:'Boxed exercise cards',104:'Spotlight behind your header',105:'Unlocks Outfits and Extras',116:'Random 25 to 250 XP',117:'Instant $75',118:'+$15 on every finished workout',119:'+5 XP on every exercise',120:'Title shown on the leaderboard'},
+BF=[function(i,p){return p<=250},function(i,p){return p>=200&&p<=600},function(i,p){return p>=400&&p<=1000},function(i,p){return p>=800},function(i,p){return p>=1000},0,function(i){return i>6&&i<13},function(i){return i>15&&i<31},function(i){return i>50&&i<66},function(i,p){return p>=900}];
+function cg(id){for(var i=0;i<11;i++)if(id<B[i+1])return i;return 10}
+function slot(id){return id<7||id===72?'f':id<13?'a':id<15||(id>65&&id<72)?'n':id===15||id===44||(id>47&&id<66)?'b':id<31?'th':id>105&&id<116?'o':id>72&&id<76?'fx':id===120?'t':''}
+function cons(id){return(id>30&&id<48&&id!==44)||(id>75&&id<86)||id===116||id===117}
+function own(id,U){return((U||S.u).own||[]).indexOf(id)>-1}
+function lvl(x){return Math.floor(Math.sqrt(x/40))+1}
+function lp(x){var l=lvl(x),a=40*(l-1)*(l-1),b=40*l*l;return Math.round((x-a)/(b-a)*100)}
+function mult(){var t=Date.now(),m=1;(S.u.bs||[]).forEach(function(b){if(b.u>t&&b.m>m)m=b.m});return m}
+function xp(n){var U=S.u,a=lvl(U.xp||0);U.xp=(U.xp||0)+n;var b=lvl(U.xp);if(b>a){S.msg='Level up! You reached level '+b+'.';lvf(b)}return'+'+n+' XP'}
+function pay(i){var U=S.u,P2=U.paid||(U.paid={}),a=P2[td()]||(P2[td()]=[]);if(a.indexOf(i)>-1)return;a.push(i);U.coins=(U.coins||0)+10;U.tot=(U.tot||0)+1;xp(Math.round(10*mult())+(own(119)?5:0))}
+function stk(L,fz){var n=(L[td()]&&L[td()].d.length)?0:1,s=0,g=0;for(;n<400;n++){if(L[dk(n)]&&L[dk(n)].d.length)s++;else if(g<fz)g++;else break}return s}
+function stat(U){var L=U.log||{},me=U===S.u,k=((me?S.kits:U.kits)||[]).filter(function(x){return x.id===(me?S.sel:U.sel)})[0],wk=[],m=0,i,q=U.q||{};
+for(i=6;i>=0;i--)wk.push((L[dk(i)]||{d:[]}).d.length);Object.keys(L).forEach(function(d){m+=L[d].m||0});
+return{n:U.name,p:U.pfp||0,fr:q,ti:q.t?'Legend of Iron':'',sc:U.tot||0,st:stk(L,U.fz||0),m:m,c:U.coins||0,wk:wk,k:k?k.name:'',u:Date.now()}}
+function avh(p,q,s){q=q&&typeof q==='object'?q:{};p=+p;if(!(p>=0&&p<14))p=0;var o=OU[(+q.o||0)-106];return'<div class="av'+(q.f?' fr'+(+q.f||0):'')+(q.fx?' fx'+(+q.fx||0):'')+'" style="width:'+s+'px;height:'+s+'px;padding:'+Math.round(s/(p>7?9:5))+'px;flex:none'+(o?';--a1:'+o[0]+';--a2:'+o[1]:'')+'">'+av(p)+'</div>'}
+function nm(t,q){q=q&&typeof q==='object'?q:{};var c=NS.hasOwnProperty(q.n)?NS[q.n]:0;return(c?'<span class="nm-'+c+'">'+esc(t)+'</span>':esc(t))+(q.b?' <span style="vertical-align:middle">'+bsvg(q.b,18)+'</span>':'')}
+function bsvg(id,s){id=+id||15;var h=(id*47)%360,n=5+id%4,p=[],i,a,t=id===15?'VIP':(NM[id-1]||'X').split(' ').map(function(x){return x[0]}).join('').slice(0,2);
+for(i=0;i<n;i++){a=i/n*6.283-1.571;p.push((24+21*Math.cos(a)).toFixed(1)+','+(24+21*Math.sin(a)).toFixed(1))}p=p.join(' ');
+return'<svg viewBox="0 0 48 48" width="'+s+'" height="'+s+'"><defs><linearGradient id="b'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl('+h+',90%,75%)"/><stop offset="1" stop-color="hsl('+(h+40)+',80%,32%)"/></linearGradient></defs><polygon points="'+p+'" fill="url(#b'+id+')" stroke="#fff" stroke-width="1.5"/><polygon points="'+p+'" fill="none" stroke="#fff7" stroke-width=".8" transform="translate(24 24) scale(.76) translate(-24 -24)"/><text x="24" y="29" text-anchor="middle" font-size="'+(t.length>2?11:15)+'" font-weight="700" fill="#fff" stroke="#0009" stroke-width="2" paint-order="stroke">'+esc(t)+'</text></svg>'}
+function tsvg(id,s){var c=TC[id-86]||'#fff';return'<svg viewBox="0 0 48 48" width="'+s+'" height="'+s+'"><defs><linearGradient id="t'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="'+c+'"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></linearGradient></defs><path d="M13 6h22v12a11 11 0 0 1-22 0z" fill="url(#t'+id+')" stroke="#fff8"/><path d="M13 9H6c0 8 3 11 8 12M35 9h7c0 8-3 11-8 12" fill="none" stroke="'+c+'" stroke-width="2.5"/><rect x="21" y="29" width="6" height="8" fill="'+c+'"/><rect x="14" y="37" width="20" height="5" rx="1.5" fill="url(#t'+id+')" stroke="#fff6"/><path d="M24 10l2 4.5 5 .6-3.7 3.3 1 4.9-4.3-2.5-4.3 2.5 1-4.9L17 15.1l5-.6z" fill="#fff" opacity=".85"/></svg>'}
+function msvg(id,s){var h=(id*37)%360;return'<svg viewBox="0 0 48 48" width="'+s+'" height="'+s+'"><path d="M24 5 41 14v20L24 43 7 34V14z" fill="hsl('+h+',70%,35%)" stroke="hsl('+h+',100%,80%)"/><path d="M24 5 41 14 24 23 7 14z" fill="hsl('+h+',90%,65%)"/><path d="M24 23v20L7 34V14z" fill="hsl('+h+',70%,22%)"/><text x="30" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">?</text><circle cx="35" cy="12" r="1.5" fill="#fff"/></svg>'}
+function gem(id){var h=(id*29)%360;return'<svg viewBox="0 0 48 48" width="52" height="52"><defs><linearGradient id="g'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl('+h+',100%,85%)"/><stop offset="1" stop-color="hsl('+(h+50)+',80%,40%)"/></linearGradient></defs><path d="M14 8h20l9 11-19 22L5 19z" fill="url(#g'+id+')" stroke="#fff"/><path d="M5 19h38M14 8l10 11 10-11M24 19v22" stroke="#fff8" fill="none" stroke-width=".7"/></svg>'}
+function fsvg(id){var h=20+(id%5)*8;return'<svg viewBox="0 0 48 48" width="52" height="52"><defs><linearGradient id="fl'+id+'" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="hsl('+h+',100%,45%)"/><stop offset="1" stop-color="hsl('+(h+30)+',100%,70%)"/></linearGradient></defs><path d="M24 4c2 8 12 12 12 24a12 12 0 0 1-24 0c0-5 3-8 5-11 1 4 3 5 4 5 0-6-1-12 3-18z" fill="url(#fl'+id+')" stroke="#fff6"/><path d="M24 24c2 4 6 5 6 10a6 6 0 0 1-12 0c0-3 4-6 6-10z" fill="#fff" opacity=".75"/></svg>'}
+function snd(f){if(!own(96))return;try{var A=snd.c||(snd.c=new(window.AudioContext||window.webkitAudioContext)()),o=A.createOscillator(),g=A.createGain();o.frequency.value=f;o.type='triangle';g.gain.value=.07;o.connect(g);g.connect(A.destination);o.start();o.stop(A.currentTime+.2)}catch(e){}}
+function conf(){if(!own(97))return;var f=document.createDocumentFragment(),i,e;for(i=0;i<40;i++){e=document.createElement('i');e.className='cf';e.style.cssText='--x:'+Math.random()*100+'vw;--d:'+Math.random()*.6+'s;--c:hsl('+Math.random()*360+',90%,60%)';f.appendChild(e)}document.body.appendChild(f);setTimeout(function(){document.querySelectorAll('.cf').forEach(function(x){x.remove()})},2800)}
+function lvf(n){if(!own(98))return;var d=document.createElement('div');d.className='lvf';d.textContent='LEVEL '+n;document.body.appendChild(d);setTimeout(function(){d.remove()},2300)}
+function thm(id){var r=document.documentElement.style,t=id&&TH[id-16];if(!t){['--ac','--ac2','--bgs'].forEach(function(p){r.removeProperty(p)});return}r.setProperty('--ac',t[0]);r.setProperty('--ac2',t[1]);r.setProperty('--bgs','radial-gradient(ellipse at 15% 0,'+t[1]+'66,transparent 55%),radial-gradient(ellipse at 90% 100%,'+t[0]+'33,transparent 55%),#000')}
+function fx(U){['pd:100','cw:103','gpb:101','apb:102','spl:104'].forEach(function(x){var p=x.split(':');document.body.classList.toggle(p[0],own(+p[1]))});thm((U.q||{}).th);if(own(99)){var l=document.querySelector('link[rel=icon]');if(!l){l=document.createElement('link');l.rel='icon';document.head.appendChild(l)}l.href='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='#f5b82e'/><path d='M6 16h20M9 11v10M23 11v10' stroke='#000' stroke-width='3'/></svg>`)}}
+function clr(){['pd','cw','gpb','apb','spl'].forEach(function(c){document.body.classList.remove(c)});thm(0);lk2=''}
+function coll(U){var o=(U.own||[]).filter(function(i){return(i>50&&i<66)||(i>85&&i<96)||i===15||i===44||(i>47&&i<51)});return o.length?'<div class="pn"><h2>Collection</h2><div style="display:flex;flex-wrap:wrap;gap:14px">'+o.map(function(i){return'<div style="text-align:center;font-size:11px;color:var(--mu);width:70px">'+(i>85?tsvg(i,52):bsvg(i,52))+'<br>'+esc(NM[i-1])+'</div>'}).join('')+'</div></div>':''}
+function ds(id){var c=cg(id),b;if(SD[id])return SD[id];if(c===0)return id<7?'Animated avatar frame':id<13?'Premium avatar':id<15?'Username style':'Badge by your name';
+if(c===2){b=BS[id-31];return b[0]==='x'?'Instant +'+b.slice(1)+' XP':b.split(':')[0]+'x XP for '+(b.split(':')[1]<1?'30 min':b.split(':')[1]+' hours')}
+if(c===3)return FZ[id]?'Forgives '+FZ[id]+' missed day'+(FZ[id]>1?'s':''):'Streak badge by your name';
+return['','Recolors the whole app','','','Badge by your name','Username or profile effect','Opens a random reward','Collect it in your profile','','Recolors your avatar',''][c]}
+function pv(id){var c=cg(id),U=S.u,h=(id*47)%360,t;
+if(c===0){if(id<7)return avh(U.pfp,{f:id},58);if(id<13)return avh(id+1,{},58);if(id<15)return'<span class="nm-'+NS[id]+'" style="font-size:20px;font-weight:700">'+esc(U.name)+'</span>';return bsvg(15,54)}
+if(c===1){t=TH[id-16];return'<div class="sw" style="background:radial-gradient(circle at 30% 30%,'+t[0]+','+t[1]+' 70%);box-shadow:0 0 22px '+t[0]+'88"></div>'}
+if(c===2)return'<div class="bo" style="--h:'+h+'">'+(BS[id-31][0]==='x'?'+XP':BS[id-31].split(':')[0]+'x')+'</div>';
+if(c===3)return fsvg(id);if(c===4)return bsvg(id,54);
+if(c===5)return id>71?avh(U.pfp,id===72?{f:72}:{fx:id},58):'<span class="nm-'+NS[id]+'" style="font-size:20px;font-weight:700">'+esc(U.name)+'</span>';
+if(c===6)return msvg(id,54);if(c===7)return tsvg(id,54);if(c===9)return avh(U.pfp,{o:id},58);return gem(id)}
+function card(id,i){var U=S.u,pr=PR[id-1],s=slot(id),has=own(id),c=cons(id),q=U.q||{},on=s==='a'?U.pfp===id+1:s&&q[s]===id,r=pr<200?1:pr<450?2:pr<900?3:4,lb='$'+pr,dis='';
+if(has&&!c){lb=s?(on?(s==='a'?'In use':'Unequip'):'Equip'):'Owned';if(!s||(s==='a'&&on))dis=' disabled'}else if((U.coins||0)<pr)dis=' disabled';
+return'<div class="sc r'+r+(on?' on':'')+'" style="--i:'+i+'"><div class="pv">'+pv(id)+'</div><b>'+esc(NM[id-1])+'</b><small>'+ds(id)+'</small><button class="ghost sm" data-a="buy" data-v="'+id+'"'+dis+'>'+lb+'</button></div>'}
+function shop(){var U=S.u,lk=shc>8&&!own(105),cs='',g='',i;
+for(i=0;i<11;i++)cs+='<button data-a="cat" data-v="'+i+'" class="'+(i===shc?'on':'')+'">'+CATN[i]+(i>8&&!own(105)?' (locked)':'')+'</button>';
+if(lk)g='<div class="pn"><h2>Locked</h2><p class="sub">Buy Exclusive Store Access in Special to open this section.</p></div>';else{g='<div class="sg">';for(i=B[shc];i<B[shc+1];i++)g+=card(i,i-B[shc]);g+='</div>'}
+return'<div class="hd"><div><h1>Shop</h1><p class="sub" style="margin:0">Earn $10 per exercise and spend it here.</p></div><div class="t"><small>Balance</small><b>$'+(U.coins||0)+'</b></div></div><div class="cats">'+cs+'</div>'+g}
+function give(id){var U=S.u,s=slot(id),m='',b,p,k,pool,i,w;
+if(id>30&&id<41){b=BS[id-31];if(b[0]==='x')m=xp(+b.slice(1));else{p=b.split(':');(U.bs||(U.bs=[])).push({m:+p[0],u:Date.now()+p[1]*36e5});m='Boost active.'}}
+else if(FZ[id]){U.fz=(U.fz||0)+FZ[id];m='Streak protected for '+FZ[id]+' missed day'+(FZ[id]>1?'s':'')+'.'}
+else if(id>75&&id<86){k=id-76;pool=[];if(k===5)m=xp(100+Math.floor(Math.random()*400));else{for(i=1;i<106;i++)if((slot(i)||i>85)&&!own(i)&&!cons(i)&&(!BF[k]||BF[k](i,PR[i-1])))pool.push(i);if(pool.length){w=pool[Math.floor(Math.random()*pool.length)];give(w);m='You got: '+NM[w-1]+'!'}else m=xp(150)}}
+else if(id===116)m=xp(25+Math.floor(Math.random()*226));
+else if(id===117){U.coins=(U.coins||0)+75;m='+$75'}
+else{(U.own||(U.own=[])).push(id);if(s==='a')U.pfp=id+1;else if(s)(U.q||(U.q={}))[s]=id}
+return m}
 function dash(){
-var U=S.u,k=cur()||S.kits[0];if(!S.workout)S.workout=JSON.parse(JSON.stringify(k.ex));
+var U=S.u,k=cur()||S.kits[0];fx(U);if(!S.workout)S.workout=JSON.parse(JSON.stringify(k.ex));
 var w=S.workout,T=td(),L=U.log||(U.log={}),t=L[T]||{d:[],m:0},ac=actv(),i,h,m,dn=ac.filter(function(j){return t.d.indexOf(j)>-1}).length,pc=ac.length?dn/ac.length:0;
 if(run){var e=w[ac[run.i]],rs=run.ph==='rest',nx=w[ac[run.i+1]];
 h='<div class="dash" style="grid-template-columns:1fr;max-width:540px"><div class="pn run"><div class="bar"><i style="width:'+run.i/ac.length*100+'%"></i></div><p class="sub" style="margin:20px 0 6px">'+(rs?'Next: '+esc(nx?nx.n:''):'Exercise '+(run.i+1)+' of '+ac.length)+'</p><h1 style="margin:0 0 20px">'+(rs?'Rest':esc(e.n))+'</h1><div class="big" id="rt">'+(run.t!=null?run.t:e.v)+'</div><p class="sub">'+(rs||e.u==='sec'?'seconds':'reps'+(e.pl?' per leg':''))+'</p><button class="btn" data-a="adv">'+(rs?'Skip rest':e.u==='sec'?'Done early':'Done')+'</button><div style="display:flex;gap:10px;justify-content:center;margin-top:16px">'+(rs?'':'<button class="ghost" data-a="skipx">Skip exercise</button>')+'<button class="ghost" data-a="quit">Quit</button></div></div></div>'}
 else{var hr=new Date().getHours(),sk=0,n=t.d.length?0:1,wk=0,mins=0,msg=S.msg||'';S.msg='';
-while(L[dk(n)]&&L[dk(n)].d.length){sk++;n++}
+sk=stk(L,U.fz||0);
 for(i=0;i<7;i++)if(L[dk(i)]&&L[dk(i)].d.length)wk++;
 Object.keys(L).forEach(function(d){mins+=L[d].m||0});
 var tile=function(l,v){return'<div class="t"><small>'+l+'</small><b>'+v+'</b></div>'};
 if(tab==='today'){var wc=(U.water||{})[T]||0;
-m='<div class="hd"><div><p class="sub" style="margin:0">'+new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})+'</p><h1>'+(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+', '+esc(U.name)+'</h1></div>'+avh(U.pfp,(U.eq||{}).f,48)+'</div>'+(msg?'<div class="msg">'+msg+'</div>':'')+'<div class="st">'+tile('Day streak',sk)+tile('This week',wk+'/7')+tile('Minutes',mins)+tile('Balance','$'+(U.coins||0))+'</div>'+
-'<div class="g2"><div class="pn" style="text-align:center"><div class="rgw"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="#222" stroke-width="6"/><circle cx="60" cy="60" r="54" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="'+339.3*(1-pc)+'" transform="rotate(-90 60 60)"/></svg><div class="rc"><b>'+dn+'/'+ac.length+'</b><small>done today</small></div></div><button class="btn" style="margin-top:6px" data-a="run"'+(pc>=1||!ac.length?' disabled':'')+'>'+(pc>=1?'All done for today':dn?'Continue workout':'Start workout')+'</button><p class="sub" style="margin:12px 0 0">About '+est({ex:w})+' min</p></div><div class="pn"><h2>Today’s list</h2>'+w.map(function(e,j){return'<div class="er'+(e.s?' sk':'')+'"'+(e.s?'':' data-a="chk" data-i="'+j+'"')+'><span class="ck'+(t.d.indexOf(j)>-1?' on':'')+'"></span><span style="flex:1">'+esc(e.n)+'<small style="display:block;color:var(--mu)">'+amt(e)+'</small></span><button class="ghost sm" data-a="esk" data-i="'+j+'">'+(e.s?'Restore':'Skip')+'</button></div>'}).join('')+'</div></div>'+
-'<div class="g2"><div class="pn"><h2>Shop</h2><p class="sub">Earn $10 per exercise and a $25 bonus for each finished workout.</p><button class="ghost" data-a="tab" data-v="shop">Open shop</button></div><div class="pn"><h2>'+esc(k.name)+'</h2>'+badge(k.diff)+'<p class="sub">Your current kit.</p><button class="ghost" data-a="to" data-v="kits">Switch kit</button></div></div>'}
+m='<div class="hd"><div><p class="sub" style="margin:0">'+new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})+'</p><h1>'+(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+', '+nm(U.name,U.q)+'</h1></div>'+avh(U.pfp,(U.eq||{}).f,48)+'</div>'+(msg?'<div class="msg">'+msg+'</div>':'')+(mult()>1?'<div class="msg">'+mult()+'x XP boost is active</div>':'')+'<div class="st s3">'+tile('Day streak',sk)+'<div class="t"><small>Level</small><b>'+lvl(U.xp||0)+'</b><div class="bar" style="margin-top:8px"><i style="width:'+lp(U.xp||0)+'%"></i></div></div>'+tile('Balance','$'+(U.coins||0))+'</div>'+
+'<div class="g2"><div class="pn" style="text-align:center"><div class="rgw"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="#222" stroke-width="6"/><circle cx="60" cy="60" r="54" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="'+339.3*(1-pc)+'" transform="rotate(-90 60 60)"/></svg><div class="rc"><b>'+dn+'/'+ac.length+'</b><small>done today</small></div></div><button class="btn" style="margin-top:6px" data-a="run"'+(pc>=1||!ac.length?' disabled':'')+'>'+(pc>=1?'All done for today':dn?'Continue workout':'Start workout')+'</button><p class="sub" style="margin:12px 0 0">About '+est({ex:w})+' min</p></div><div class="pn"><h2>Today’s list</h2>'+w.map(function(e,j){return'<div class="er'+(e.s?' sk':'')+'"'+(e.s?'':' data-a="chk" data-i="'+j+'"')+'><span class="ck'+(t.d.indexOf(j)>-1?' on':'')+'"></span><span style="flex:1">'+esc(e.n)+'<small style="display:block;color:var(--mu)">'+amt(e)+'</small></span><button class="ghost sm" data-a="esk" data-i="'+j+'">'+(e.s?'Restore':'Skip')+'</button></div>'}).join('')+'</div></div>'}
 else if(tab==='social'){m=social()}else if(tab==='shop'){m=shop()}else if(tab==='progress'){var bars='',wt=(U.wt||[]).slice(-12),sp='',lo,hi,rg;
 for(i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);bars+='<div class="'+(i?'':'tdy')+'"><i style="height:'+Math.min(100,((L[fd(d)]||{d:[]}).d.length)/Math.max(ac.length,1)*100)+'%"></i>'+d.toLocaleDateString(undefined,{weekday:'narrow'})+'</div>'}
 if(wt.length>1){lo=Math.min.apply(0,wt.map(function(r){return r.w}));hi=Math.max.apply(0,wt.map(function(r){return r.w}));rg=hi-lo||1;sp='<svg viewBox="0 0 240 70" style="width:100%;margin:12px 0"><polyline fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" points="'+wt.map(function(r,j){return(j/(wt.length-1)*236+2).toFixed(1)+','+(64-(r.w-lo)/rg*58).toFixed(1)}).join(' ')+'"/></svg>'}
 m='<div class="hd"><h1>Progress</h1></div><div class="st">'+tile('Day streak',sk)+tile('This week',wk+'/7')+tile('Minutes',mins)+tile('Weight',U.w+' kg')+'</div><div class="g2"><div class="pn"><h2>Last 7 days</h2><p class="sub">Exercises finished each day.</p><div class="bars">'+bars+'</div></div><div class="pn"><h2>Weight</h2><p class="sub">BMI '+bmiOf(U).toFixed(1)+', '+cat(bmiOf(U))+'</p>'+sp+'<div style="display:flex;gap:8px"><input id="wi" type="number" step="0.1" min="25" max="300" placeholder="Today in kg" aria-label="Weight in kg"><button class="ghost" data-a="wlog">Log</button></div></div></div>'}
-else{m='<div class="hd"><h1>Profile</h1></div><div class="g2"><div class="pn"><div style="display:flex;gap:14px;align-items:center">'+avh(U.pfp,(U.eq||{}).f,64)+'<div><h2 style="margin:0">'+esc(U.name)+'</h2><p class="sub" style="margin:0">'+esc(U.g)+', '+U.a+' years, '+U.h+' cm</p></div></div><label>Profile picture</label><div class="pg">'+AV.map(function(_,j){return'<button data-a="pp" data-v="'+j+'" aria-label="Avatar '+(j+1)+'" class="'+(U.pfp===j?'on':'')+'">'+av(j)+'</button>'}).join('')+'</div></div><div class="pn"><h2>Goals</h2><p class="sub">Pick up to 3.</p><div class="gg">'+GOALS.map(function(g){return'<button data-a="pg" data-v="'+g+'" class="'+((U.goals||[]).indexOf(g)>-1?'on':'')+'">'+g+'</button>'}).join('')+'</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><button class="ghost" data-a="to" data-v="kits">Switch kit</button><button class="ghost" data-a="out">Log out</button><button class="ghost" data-a="del">'+(S.cf?'Tap again to delete':'Delete account')+'</button></div></div></div>'}
-h='<div class="dash"><div class="nav"><div class="logo"><i></i>GymFlow</div>'+[['today','Today'],['social','Social'],['shop','Shop'],['progress','Progress'],['profile','Profile']].map(function(x){return'<button data-a="tab" data-v="'+x[0]+'" class="'+(tab===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div><div class="mn">'+m+'</div></div>'}
-$('#app').innerHTML=h}
+else{m='<div class="hd"><h1>Profile</h1></div><div class="g2"><div class="pn"><div style="display:flex;gap:14px;align-items:center">'+avh(U.pfp,(U.eq||{}).f,64)+'<div><h2 style="margin:0">'+nm(U.name,U.q)+'</h2><p class="sub" style="margin:0">'+esc(U.g)+', '+U.a+' years, '+U.h+' cm</p></div></div><label>Profile picture</label><div class="pg">'+AV.map(function(_,j){if(j>7&&!own(j-1))return'';return'<button data-a="pp" data-v="'+j+'" aria-label="Avatar '+(j+1)+'" class="'+(U.pfp===j?'on':'')+'">'+av(j)+'</button>'}).join('')+'</div></div><div class="pn"><h2>Goals</h2><p class="sub">Pick up to 3.</p><div class="gg">'+GOALS.map(function(g){return'<button data-a="pg" data-v="'+g+'" class="'+((U.goals||[]).indexOf(g)>-1?'on':'')+'">'+g+'</button>'}).join('')+'</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><button class="ghost" data-a="to" data-v="kits">Switch kit</button><button class="ghost" data-a="out">Log out</button><button class="ghost" data-a="del">'+(S.cf?'Tap again to delete':'Delete account')+'</button></div></div></div>'+coll(U)}
+h='<div class="dash"><div class="nav"><div class="logo"><i></i>GymFlow</div>'+[['today','Home'],['social','Social'],['shop','Shop'],['progress','Progress'],['profile','Profile']].map(function(x){return'<button data-a="tab" data-v="'+x[0]+'" class="'+(tab===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div><div class="mn">'+m+'</div></div>'}
+$('#app').innerHTML=h;var key=tab+(tab==='shop'?shc:'')+sub,mn=$('.mn');if(mn&&key!==lk2){mn.classList.add('tx');lk2=key}}
 function bmi(){var u=S.u,b=$("#bm"),n=$("#bn"),ok=u.h>=100&&u.h<=250&&u.w>=25&&u.w<=300&&u.a>=10&&u.a<=99;n.disabled=!ok;
 if(!ok){b.innerHTML='<span style="color:var(--mu)">Enter height, weight and age to see your BMI.</span>';return}
 var v=bmiOf(u),p=Math.max(0,Math.min(100,(v-14)/(40-14)*100));
@@ -265,67 +367,28 @@ document.onmousemove=function(e){if(q)return;q=requestAnimationFrame(function(){
 function cur(){return S.kits.find(function(x){return x.id===S.sel})}
 document.addEventListener("click",function(ev){
 var t=ev.target.closest("[data-a]");if(!t)return;var a=t.dataset.a,v=t.dataset.v,k;
-if(a==="m"){if($("#nm"))S.u.name=$("#nm").value;S.mode=v;S.err="";view()}
-else if(a==="g"){S.u.g=v;save();document.querySelectorAll('[data-a="g"]').forEach(function(b){b.classList.toggle("on",b.dataset.v===v)})}
-else if(a==="google"){
- (async function(){
-  t.disabled=true;t.textContent="Connecting to Google...";
-  try{
-   var provider=new firebase.auth.GoogleAuthProvider();
-   provider.setCustomParameters({prompt:"select_account"});
-   var result=await auth.signInWithPopup(provider);
-   cloudUser=result.user;
-   var ref=firestore.collection("users").doc(cloudUser.uid);
-   var snap=await ref.get();
-   if(snap.exists){
-    S.u=snap.data()||{};
-    S.u.email=cloudUser.email||S.u.email||"";
-    S.kits=Array.isArray(S.u.kits)&&S.u.kits.length?S.u.kits:mk();
-    S.sel=S.u.sel||"easy";S.workout=S.u.workout||null;
-    S.step=S.u.name&&S.u.h&&S.u.w&&S.u.a&&S.u.kits?"load":"pfp";
-   }else{
-    S.u={name:cloudUser.displayName||((cloudUser.email||"").split("@")[0]),email:cloudUser.email||"",g:"",pfp:0};
-    S.kits=mk();S.sel="easy";S.workout=null;
-    await ref.set(Object.assign({},S.u,{createdAt:firebase.firestore.FieldValue.serverTimestamp()}));
-    S.step="pfp";
-   }
-   S.err="";view();
-  }catch(e){
-   console.error("Google sign-in failed:",e);
-   var msg=e.code==="auth/popup-closed-by-user"?"Google sign-in was cancelled.":e.code==="auth/unauthorized-domain"?"Add this website's domain in Firebase Authentication → Settings → Authorized domains.":e.code==="auth/operation-not-allowed"?"Enable Google under Firebase Authentication → Sign-in method.":(e.message||"Could not sign in with Google.");
-   er(msg);
-  }finally{if(document.body.contains(t)){t.disabled=false;t.textContent="Continue with Google";}}
- })();
-}
+if(a==="m"){S.u.name=$("#nm").value;S.mode=v;S.err="";view()}
+else if(a==="g"){S.u.g=v;document.querySelectorAll('[data-a="g"]').forEach(function(b){b.classList.toggle("on",b.dataset.v===v)})}
 else if(a==="auth"){
  (async function(){
   var email=($("#em")&&$("#em").value||"").trim().toLowerCase(),p=$("#pw").value;
   var n=S.mode==="up"?($("#nm").value||"").trim():"";
   if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return er("Enter a valid email address.");
   if(p.length<6)return er("Password must be at least 6 characters.");
-  t.disabled=true;t.textContent="Please wait...";
+  if(S.mode==="up"&&n.length<2)return er("Enter a name with at least 2 characters.");
+  if(S.mode==="up"&&!S.u.g)return er("Select your gender.");
+  t.disabled=true;t.textContent="Please wait...";authFlowBusy=true;
   try{
    if(S.mode==="up"){
-    if(n.length<2)return er("Enter a name with at least 2 characters.");
-    if(!S.u.g)return er("Select your gender.");
-    var cred=await auth.createUserWithEmailAndPassword(email,p);
-    cloudUser=cred.user;
-    // Import this browser's previous GymFlow profile, if one exists for the same username.
-    try{
-     var legacyUsers=JSON.parse(localStorage.getItem("gymx_users")||"{}");
-     if(legacyUsers[n.toLowerCase()])S.u=Object.assign({},legacyUsers[n.toLowerCase()]);
-    }catch(ignore){}
-    delete S.u.pass;
-    S.u.name=n;S.u.email=email;
-    S.kits=Array.isArray(S.u.kits)&&S.u.kits.length?S.u.kits:S.kits;
-    S.sel=S.u.sel||S.sel;S.workout=S.u.workout||S.workout;
+    var cred=await auth.createUserWithEmailAndPassword(email,p);cloudUser=cred.user;
+    S.u.name=n;S.u.email=email;S.kits=mk();S.sel="easy";S.workout=null;
     S.u.kits=S.kits;S.u.sel=S.sel;S.u.workout=S.workout;
     await firestore.collection("users").doc(cloudUser.uid).set(Object.assign({},S.u,{createdAt:firebase.firestore.FieldValue.serverTimestamp()}));
     S.step="pfp";S.err="";view();
    }else{
     var cred2=await auth.signInWithEmailAndPassword(email,p);cloudUser=cred2.user;
     var snap=await firestore.collection("users").doc(cloudUser.uid).get();
-    if(!snap.exists)throw new Error("Your account profile was not found. Please contact support.");
+    if(!snap.exists)throw new Error("Your account profile was not found in Firestore.");
     S.u=snap.data()||{};S.u.email=email;
     S.kits=Array.isArray(S.u.kits)&&S.u.kits.length?S.u.kits:mk();
     S.sel=S.u.sel||"easy";S.workout=S.u.workout||null;
@@ -333,38 +396,33 @@ else if(a==="auth"){
    }
   }catch(e){
    console.error(e);
-   var messages={
-    "auth/email-already-in-use":"This email already has an account. Log in instead.",
-    "auth/invalid-email":"That email address is invalid.",
-    "auth/weak-password":"Use a stronger password with at least 6 characters.",
-    "auth/user-not-found":"No account found for that email.",
-    "auth/wrong-password":"Incorrect email or password.",
-    "auth/invalid-credential":"Incorrect email or password.",
-    "auth/too-many-requests":"Too many attempts. Try again later.",
-    "permission-denied":"Firebase database permissions are not set up yet. Complete the Firestore rules step."
-   };
+   var messages={"auth/email-already-in-use":"This email already has an account. Log in instead.","auth/invalid-email":"That email address is invalid.","auth/weak-password":"Use a password with at least 6 characters.","auth/user-not-found":"No account found for that email.","auth/wrong-password":"Incorrect email or password.","auth/invalid-credential":"Incorrect email or password.","auth/too-many-requests":"Too many attempts. Try again later.","permission-denied":"Firestore blocked the profile save. Check your Firestore rules."};
    er(messages[e.code]||e.message||"Could not sign in. Please try again.");
-  }finally{if(document.body.contains(t)){t.disabled=false;t.textContent=S.mode==="up"?"Create account":"Log in";}}
+  }finally{authFlowBusy=false;if(document.body.contains(t)){t.disabled=false;t.textContent=S.mode==="up"?"Create account":"Log in";}}
  })();
 }
-else if(a==="p"){S.u.pfp=+v;save();document.querySelectorAll('[data-a="p"]').forEach(function(b){b.classList.toggle("on",b.dataset.v===v)})}else if(a==="goal"){var gl=S.u.goals||(S.u.goals=[]),ix=gl.indexOf(v);if(ix>-1)gl.splice(ix,1);else if(gl.length<3)gl.push(v);save();document.querySelectorAll('[data-a="goal"]').forEach(function(b){b.classList.toggle("on",gl.indexOf(b.dataset.v)>-1)});$("#gb").disabled=!gl.length}else if(a==="days"){S.u.days=v;save();document.querySelectorAll('[data-a="days"]').forEach(function(b){b.classList.toggle("on",b.dataset.v===v)})}
-else if(a==="to"){if(["body","goals","kits","home"].indexOf(v)>-1)save();S.step=v;view()}
+else if(a==="p"){S.u.pfp=+v;document.querySelectorAll('[data-a="p"]').forEach(function(b){b.classList.toggle("on",b.dataset.v===v)})}else if(a==="goal"){var gl=S.u.goals||(S.u.goals=[]),ix=gl.indexOf(v);if(ix>-1)gl.splice(ix,1);else if(gl.length<3)gl.push(v);document.querySelectorAll('[data-a="goal"]').forEach(function(b){b.classList.toggle("on",gl.indexOf(b.dataset.v)>-1)});$("#gb").disabled=!gl.length}else if(a==="days"){S.u.days=v;document.querySelectorAll('[data-a="days"]').forEach(function(b){b.classList.toggle("on",b.dataset.v===v)})}
+else if(a==="to"){S.step=v;view()}
 else if(a==="sel"){S.sel=v;kview()}
 else if(a==="new"){var id="c"+Date.now();S.kits.push({id:id,name:"My Kit",diff:"Custom",custom:true,ex:[]});S.sel=id;kview()}
 else if(a==="skip"){k=cur();k.ex[+t.dataset.i].s=!k.ex[+t.dataset.i].s;kview()}
-else if(a==="del"&&t.dataset.i!==undefined){cur().ex.splice(+t.dataset.i,1);save();kview()}
+else if(a==="del"){cur().ex.splice(+t.dataset.i,1);kview()}
 else if(a==="add"){var nn=$("#an").value.trim(),vv=+$("#av").value;if(!nn||vv<1){$("#an").focus();return}k=cur();k.ex.push({n:nn,v:vv,u:$("#au").value,pl:false,r:45,s:false});kview()}
 else if(a==="rm"){S.kits=S.kits.filter(function(x){return x.id!==S.sel});S.sel=S.kits[0].id;kview()}
 else if(a==="reset"){var f=mk().find(function(x){return x.id===S.sel});S.kits=S.kits.map(function(x){return x.id===S.sel?f:x});kview()}
 else if(a==="use"){k=cur();S.workout=JSON.parse(JSON.stringify(k.ex));if(S.u.log&&S.u.log[td()])S.u.log[td()].d=[];save();S.step="load";view()}
+else if(a==='cat'){shc=+v;view()}
+else if(a==='buy'){var id=+v,U=S.u,s2=slot(id),q=U.q||(U.q={});
+if(own(id)&&!cons(id)){if(s2==='a')U.pfp=id+1;else if(s2)q[s2]=q[s2]===id?0:id;save();view();return}
+if((U.coins||0)<PR[id-1])return;U.coins-=PR[id-1];var gm=give(id);if(gm)S.msg=gm;save();view()}
 else if(a==='tab'){tab=v;S.cf=0;view()}
 else if(a==='sub'){sub=v;sel=null;view()}
 else if(a==='view'){sel=v;sub='fr';view()}
 else if(a==='close'){sel=null;view()}
-else if(a==='req'&&DB){reqFriend(v).catch(function(e){console.error(e);S.err='Could not send friend request. Check Firestore rules.';view()})}
-else if(a==='acc'&&DB){acceptFriend(v).catch(function(e){console.error(e);S.err='Could not accept request. Check Firestore rules.';view()})}
-else if(a==='dec'&&DB){declineFriend(v).catch(function(e){console.error(e);S.err='Could not decline request.';view()})}
-else if(a==='unf'&&DB){removeFriend(v).then(function(){sel=null}).catch(function(e){console.error(e);S.err='Could not remove friend.';view()})}
+else if(a==="req"&&DB){DB.collection("friendRequests").doc(UID+"_"+v).set({from:UID,to:v,createdAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(function(e){console.error(e);er("Could not send friend request.")})}
+else if(a==="acc"&&DB){var pair=[UID,v].sort(),fid=pair.join("_"),rid=v+"_"+UID,batch=DB.batch();batch.set(DB.collection("friendships").doc(fid),{a:pair[0],b:pair[1],users:pair,createdAt:firebase.firestore.FieldValue.serverTimestamp()});batch.delete(DB.collection("friendRequests").doc(rid));batch.commit().catch(function(e){console.error(e);er("Could not accept request.")})}
+else if(a==="dec"&&DB){DB.collection("friendRequests").doc(v+"_"+UID).delete().catch(function(e){console.error(e)})}
+else if(a==="unf"&&DB){DB.collection("friendships").doc([UID,v].sort().join("_")).delete().catch(function(e){console.error(e)});sel=null}
 else if(a==='buy'){var it=SHOP.filter(function(x){return x.id===v})[0],U=S.u,inv=U.inv||(U.inv=[]),eq=U.eq||(U.eq={}),key=it.t,val=key==='f'?+it.id.slice(1):it.n;if(inv.indexOf(v)<0){if((U.coins||0)<it.pr)return;U.coins-=it.pr;inv.push(v);eq[key]=val}else eq[key]=eq[key]===val?(key==='f'?0:''):val;save();view()}
 else if(a==='run'){var ac=actv(),Lq=S.u.log&&S.u.log[td()],j=0;while(j<ac.length&&Lq&&Lq.d.indexOf(ac[j])>-1)j++;if(j>=ac.length)return;var ex=S.workout[ac[j]];run={i:j,ph:'work',t:ex.u==='sec'?ex.v:null,t0:Date.now()};view();tick()}
 else if(a==='adv'){adv(false)}else if(a==='skipx'){adv(true)}
@@ -375,16 +433,8 @@ else if(a==='water'){var wm=S.u.water||(S.u.water={}),c=wm[td()]||0;wm[td()]=c==
 else if(a==='wlog'){var nv=+$('#wi').value;if(nv<25||nv>300)return;var arr=(S.u.wt||[]).filter(function(q){return q.d!==td()});arr.push({d:td(),w:nv});S.u.wt=arr;S.u.w=nv;save();view()}
 else if(a==='pp'){S.u.pfp=+v;save();view()}
 else if(a==='pg'){var g2=S.u.goals||(S.u.goals=[]),q2=g2.indexOf(v);if(q2>-1){if(g2.length>1)g2.splice(q2,1)}else if(g2.length<3)g2.push(v);save();view()}
-else if(a==='del'&&t.dataset.i===undefined){
- if(!S.cf){S.cf=1;view();return}
- (async function(){try{
-  var u=auth.currentUser;if(!u)throw new Error("No signed-in account.");
-  await firestore.collection("users").doc(u.uid).delete();
-  await u.delete();
-  S.cf=0;run=null;tab="today";S.u={g:"",pfp:0};S.kits=mk();S.sel="easy";S.workout=null;S.mode="up";S.step="auth";view();
- }catch(e){console.error(e);er(e.code==="auth/requires-recent-login"?"For security, log out and log in again before deleting your account.":(e.message||"Could not delete account."));}})();
-}
-else if(a==="out"){run=null;tab='today';S.cf=0;clearTimeout(saveTimer);auth.signOut().catch(console.error);S.u={g:"",pfp:0};S.kits=mk();S.sel="easy";S.workout=null;S.mode="in";S.step="auth";view()}
+else if(a==='del'){if(!S.cf){S.cf=1;view();return}delete db[S.u.name.toLowerCase()];try{localStorage.setItem('gymx_users',JSON.stringify(db))}catch(e){}S.cf=0;run=null;tab='today';S.u={g:'',pfp:0};S.kits=mk();S.sel='easy';S.workout=null;S.mode='up';S.step='auth';view()}
+else if(a==="out"){run=null;tab='today';S.cf=0;S.u={g:"",pfp:0};S.kits=mk();S.sel="easy";S.workout=null;S.mode="in";S.step="auth";view()}
 });
 function er(m){S.err=m;var e=$("#er");if(e)e.textContent=m}
 document.addEventListener("input",function(ev){var t=ev.target;
@@ -393,7 +443,8 @@ else if(t.dataset.f){var k=cur();k.ex[+t.dataset.i][t.dataset.f]=Math.max(t.data
 else if(t.dataset.k){cur().name=t.value}});
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&S.step==="auth"){var b=$('[data-a="auth"]');if(b)b.click()}});
 auth.onAuthStateChanged(async function(user){
- cloudUser=user;authReady=true;
+ cloudUser=user;
+ if(authFlowBusy)return;
  if(user){
   try{
    var snap=await firestore.collection("users").doc(user.uid).get();
@@ -407,12 +458,13 @@ auth.onAuthStateChanged(async function(user){
     S.u={email:user.email||"",name:(user.email||"").split("@")[0],g:"",pfp:0};
     S.kits=mk();S.sel="easy";S.step="pfp";
    }
+   if(S.u.name&&S.u.h&&S.u.w&&S.u.a)conn();
   }catch(e){console.error("Could not load profile:",e);S.err="Could not load your cloud profile. Check Firestore rules.";S.step="auth";S.mode="in";}
  }else{
+  if(window._gymSocialUnsubs)window._gymSocialUnsubs.forEach(function(f){try{f()}catch(e){}});
+  window._gymSocialUnsubs=[];UID=null;DB=null;P={};RQ=[];FR=[];
   S.step="auth";S.u={g:"",pfp:0};S.kits=mk();S.sel="easy";S.workout=null;
  }
- if(user&&S.u&&S.u.name&&S.u.h&&S.u.w&&S.u.a)conn();
- else if(!user){if(window._gymSocialUnsubs)window._gymSocialUnsubs.forEach(function(f){try{f()}catch(e){}});window._gymSocialUnsubs=[];UID=null;DB=null;P={};RQ=[];FR=[];}
  view();
 });
 view();
