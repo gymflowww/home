@@ -130,6 +130,7 @@ function save(){
  if(!S.u.name||!auth.currentUser)return;
  S.u.kits=S.kits;S.u.sel=S.sel;S.u.workout=S.workout;
  clearTimeout(saveTimer);
+ if(DB)pubSoon();
  saveTimer=setTimeout(function(){
   var payload=Object.assign({},S.u,{updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
   firestore.collection("users").doc(auth.currentUser.uid).set(payload,{merge:true})
@@ -144,7 +145,7 @@ function rec(u){var b=bmiOf(u),g=u.goals||[],i=(b>=30||u.a>=55)?0:b>=25?1:2;if(i
 function dots(n){var s="";for(var i=1;i<=5;i++)s+='<b class="'+(i<=n?"on":"")+'"></b>';return'<div class="dots">'+s+'</div>'}
 var head='<div class="logo"><i></i>GymFlow</div>';
 function view(){
-var a=$("#app"),st=S.step,h;if(st==="home"){document.body.classList.add("d");if(last!==st)pubSoon();dash();last=st;return}document.body.classList.remove("d");
+var a=$("#app"),st=S.step,h;if(st==="home"){document.body.classList.add("d");conn();if(last!==st)pubSoon();dash();last=st;return}document.body.classList.remove("d");
 if(st==="auth"){var up=S.mode==="up";
 h='<div class="card">'+head+'<h1>'+(up?"Build your body.":"Welcome back.")+'</h1><p class="sub">'+(up?"Create your account to get a plan that fits you.":"Log in to pick up where you left off.")+'</p>'+
 '<div class="tabs"><button data-a="m" data-v="up" class="'+(up?"on":"")+'">Sign up</button><button data-a="m" data-v="in" class="'+(up?"":"on")+'">Log in</button></div>'+
@@ -196,7 +197,7 @@ function conn(){
  pubSoon();
 }
 function reqFriend(other){if(!DB||!UID||other===UID)return Promise.reject(new Error('Please sign in first.'));return DB.collection('friendRequests').doc(UID+'_'+other).set({from:UID,to:other,createdAt:firebase.firestore.FieldValue.serverTimestamp()})}
-function acceptFriend(other){if(!DB||!UID)return Promise.reject(new Error('Please sign in first.'));var id=other+'_'+UID,b=DB.batch();b.set(DB.collection('friendships').doc(id),{a:other,b:UID,users:[other,UID],createdAt:firebase.firestore.FieldValue.serverTimestamp()});b.delete(DB.collection('friendRequests').doc(id));return b.commit()}
+function acceptFriend(other){if(!DB||!UID)return Promise.reject(new Error('Please sign in first.'));var requestId=other+'_'+UID,pair=[other,UID].sort(),friendId=pair.join('_'),batch=DB.batch();batch.set(DB.collection('friendships').doc(friendId),{a:pair[0],b:pair[1],other:other,requestId:requestId,users:pair,createdAt:firebase.firestore.FieldValue.serverTimestamp()});batch.delete(DB.collection('friendRequests').doc(requestId));return batch.commit()}
 function declineFriend(other){return DB.collection('friendRequests').doc(other+'_'+UID).delete()}
 function removeFriend(other){return DB.collection('friendships').doc([UID,other].sort().join('_')).delete()}
 function stat(U){var L=U.log||{},me=U===S.u,k=((me?S.kits:U.kits)||[]).filter(function(x){return x.id===(me?S.sel:U.sel)})[0],n=(L[td()]&&L[td()].d.length)?0:1,sk=0,wk=[],m=0,i,e=U.eq||{};
