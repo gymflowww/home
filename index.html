@@ -182,8 +182,23 @@ function avh(p,f,s){p=+p;if(!(p>=0&&p<8))p=0;return'<div class="av f'+((+f)||0)+
 function tl(l,v){return'<div class="t"><small>'+l+'</small><b>'+v+'</b></div>'}
 function rf(){if(S.step==='home'&&!run&&(tab==='social'||tab==='today'))view()}
 function pubSoon(){clearTimeout(pt);pt=setTimeout(pub,1500)}
-function pub(){if(!DB||S.step!=='home')return;DB.doc('players/'+UID).set(mine()).catch(function(){})}
-function conn(){net=0;DB=null;}
+function pub(){if(!DB||!UID||S.step!=='home'||!auth.currentUser)return;var x=mine();var safe={n:String(x.n||'Player').slice(0,24),p:+x.p||0,fr:+x.fr||0,ti:String(x.ti||'').slice(0,24),sc:+x.sc||0,st:+x.st||0,m:+x.m||0,wk:Array.isArray(x.wk)?x.wk.slice(0,7):[],k:String(x.k||'').slice(0,32),updatedAt:firebase.firestore.FieldValue.serverTimestamp()};DB.collection('players').doc(UID).set(safe,{merge:true}).catch(function(e){console.error('Public profile sync failed:',e)})}
+function conn(){
+ if(!auth.currentUser)return;var id=auth.currentUser.uid;if(UID===id&&DB)return;
+ UID=id;DB=firestore;net=1;
+ if(window._gymSocialUnsubs)window._gymSocialUnsubs.forEach(function(f){try{f()}catch(e){}});
+ window._gymSocialUnsubs=[];
+ function refresh(){if(S.step==='home'&&tab==='social')view()}
+ window._gymSocialUnsubs.push(DB.collection('players').orderBy('sc','desc').limit(100).onSnapshot(function(q){P={};q.forEach(function(d){P[d.id]=d.data()||{}});net=1;refresh()},function(e){console.error('Leaderboard load failed:',e);net=0;refresh()}));
+ window._gymSocialUnsubs.push(DB.collection('friendRequests').where('to','==',UID).onSnapshot(function(q){var a=[];q.forEach(function(d){var x=d.data()||{};a.push({a:x.from,b:x.to,id:d.id})});RQ=RQ.filter(function(x){return x.b!==UID}).concat(a);refresh()},function(e){console.error('Incoming requests failed:',e)}));
+ window._gymSocialUnsubs.push(DB.collection('friendRequests').where('from','==',UID).onSnapshot(function(q){var a=[];q.forEach(function(d){var x=d.data()||{};a.push({a:x.from,b:x.to,id:d.id})});RQ=RQ.filter(function(x){return x.a!==UID}).concat(a);refresh()},function(e){console.error('Outgoing requests failed:',e)}));
+ window._gymSocialUnsubs.push(DB.collection('friendships').where('users','array-contains',UID).onSnapshot(function(q){FR=[];q.forEach(function(d){var x=d.data()||{};FR.push({a:x.a,b:x.b,id:d.id})});refresh()},function(e){console.error('Friends load failed:',e)}));
+ pubSoon();
+}
+function reqFriend(other){if(!DB||!UID||other===UID)return Promise.reject(new Error('Please sign in first.'));return DB.collection('friendRequests').doc(UID+'_'+other).set({from:UID,to:other,createdAt:firebase.firestore.FieldValue.serverTimestamp()})}
+function acceptFriend(other){if(!DB||!UID)return Promise.reject(new Error('Please sign in first.'));var id=other+'_'+UID,b=DB.batch();b.set(DB.collection('friendships').doc(id),{a:other,b:UID,users:[other,UID],createdAt:firebase.firestore.FieldValue.serverTimestamp()});b.delete(DB.collection('friendRequests').doc(id));return b.commit()}
+function declineFriend(other){return DB.collection('friendRequests').doc(other+'_'+UID).delete()}
+function removeFriend(other){return DB.collection('friendships').doc([UID,other].sort().join('_')).delete()}
 function stat(U){var L=U.log||{},me=U===S.u,k=((me?S.kits:U.kits)||[]).filter(function(x){return x.id===(me?S.sel:U.sel)})[0],n=(L[td()]&&L[td()].d.length)?0:1,sk=0,wk=[],m=0,i,e=U.eq||{};
 while(L[dk(n)]&&L[dk(n)].d.length){sk++;n++}for(i=6;i>=0;i--)wk.push((L[dk(i)]||{d:[]}).d.length);Object.keys(L).forEach(function(d){m+=L[d].m||0});
 return{n:U.name,p:U.pfp||0,fr:e.f||0,ti:e.t||'',sc:U.tot||0,st:sk,m:m,c:U.coins||0,wk:wk,k:k?k.name:'',u:Date.now()}}
@@ -194,13 +209,13 @@ else Object.keys(db).forEach(function(k){var u=db[k];if(u&&k!==S.u.name.toLowerC
 o.push(me);return o.sort(function(a,b){return(+b.sc||0)-(+a.sc||0)||(+b.st||0)-(+a.st||0)})}
 function who(id,btns){var x=P[id]||{};return'<div class="er">'+avh(x.p,x.fr,40)+'<span style="flex:1;min-width:0">'+esc(x.n||'Player')+'<small style="display:block;color:var(--mu)">'+esc(x.ti||'')+'</small></span>'+btns+'</div>'}
 function det(id){var x=P[id]||{},w=(x.wk||[]).map(Number),mx=Math.max.apply(0,w.concat(1));
-return'<div class="pn"><div style="display:flex;gap:14px;align-items:center">'+avh(x.p,x.fr,56)+'<div style="flex:1;min-width:0"><h2 style="margin:0">'+esc(x.n||'Player')+'</h2><p class="sub" style="margin:0">'+esc(x.ti||'')+' '+esc(x.k||'')+'</p></div><button class="ghost sm" data-a="close">Close</button></div><div class="st" style="margin:16px 0">'+tl('Streak',+x.st||0)+tl('Exercises',+x.sc||0)+tl('Minutes',+x.m||0)+tl('Balance','$'+(+x.c||0))+'</div><div class="bars">'+w.map(function(c,i){var d=new Date();d.setDate(d.getDate()-(6-i));return'<div><i style="height:'+c/mx*100+'%"></i>'+d.toLocaleDateString(undefined,{weekday:'narrow'})+'</div>'}).join('')+'</div></div>'}
+return'<div class="pn"><div style="display:flex;gap:14px;align-items:center">'+avh(x.p,x.fr,56)+'<div style="flex:1;min-width:0"><h2 style="margin:0">'+esc(x.n||'Player')+'</h2><p class="sub" style="margin:0">'+esc(x.ti||'')+' '+esc(x.k||'')+'</p></div><button class="ghost sm" data-a="close">Close</button></div><div class="st" style="margin:16px 0">'+tl('Streak',+x.st||0)+tl('Exercises',+x.sc||0)+tl('Minutes',+x.m||0)+'</div><div class="bars">'+w.map(function(c,i){var d=new Date();d.setDate(d.getDate()-(6-i));return'<div><i style="height:'+c/mx*100+'%"></i>'+d.toLocaleDateString(undefined,{weekday:'narrow'})+'</div>'}).join('')+'</div></div>'}
 function social(){var R=roster(),inc=RQ.filter(function(r){return r.b===UID}),
 isF=function(id){return FR.some(function(f){return(f.a===UID&&f.b===id)||(f.a===id&&f.b===UID)})},
 hasR=function(a,b){return RQ.some(function(r){return r.a===a&&r.b===b})},
 fl=FR.filter(function(f){return f.a===UID||f.b===UID}).map(function(f){return f.a===UID?f.b:f.a}),b,body;
-if(sub==='lb'){body='<div class="pn">'+(DB?'':'<p class="sub">'+(net===null?'Connecting to the shared leaderboard...':'Friends and the shared leaderboard need this page opened while signed in to claude.ai. Showing accounts on this device.')+'</p>')+R.map(function(x,i){var id=x.id,me=id===UID||id==='me';b=!DB||me?(me?'<small>You</small>':''):isF(id)?'<button class="ghost sm" data-a="view" data-v="'+esc(id)+'">Stats</button>':hasR(UID,id)?'<small>Requested</small>':hasR(id,UID)?'<button class="ghost sm" data-a="acc" data-v="'+esc(id)+'">Accept</button>':'<button class="ghost sm" data-a="req" data-v="'+esc(id)+'">Add friend</button>';return'<div class="er"><b style="width:24px;color:var(--mu)">'+(i+1)+'</b>'+avh(x.p,x.fr,40)+'<span style="flex:1;min-width:0">'+esc(x.n||'Player')+(me?' (you)':'')+'<small style="display:block;color:var(--mu)">'+esc(x.ti||'Rookie')+', '+(+x.sc||0)+' exercises, '+(+x.st||0)+' day streak</small></span>'+b+'</div>'}).join('')+'</div>'}
-else if(!DB){body='<div class="pn"><p class="sub">Friends need this page opened while signed in to claude.ai.</p></div>'}
+if(sub==='lb'){body='<div class="pn">'+(DB?'':'<p class="sub">Connecting to the shared leaderboard...</p>')+R.map(function(x,i){var id=x.id,me=id===UID||id==='me';b=!DB||me?(me?'<small>You</small>':''):isF(id)?'<button class="ghost sm" data-a="view" data-v="'+esc(id)+'">Stats</button>':hasR(UID,id)?'<small>Requested</small>':hasR(id,UID)?'<button class="ghost sm" data-a="acc" data-v="'+esc(id)+'">Accept</button>':'<button class="ghost sm" data-a="req" data-v="'+esc(id)+'">Add friend</button>';return'<div class="er"><b style="width:24px;color:var(--mu)">'+(i+1)+'</b>'+avh(x.p,x.fr,40)+'<span style="flex:1;min-width:0">'+esc(x.n||'Player')+(me?' (you)':'')+'<small style="display:block;color:var(--mu)">'+esc(x.ti||'Rookie')+', '+(+x.sc||0)+' exercises, '+(+x.st||0)+' day streak</small></span>'+b+'</div>'}).join('')+'</div>'}
+else if(!DB){body='<div class="pn"><p class="sub">Connecting to your friends...</p></div>'}
 else{body=(sel&&P[sel]?det(sel):'')+'<div class="pn"><h2>Requests</h2>'+(inc.length?inc.map(function(r){return who(r.a,'<button class="ghost sm" data-a="acc" data-v="'+esc(r.a)+'">Accept</button><button class="ghost sm" data-a="dec" data-v="'+esc(r.a)+'">Decline</button>')}).join(''):'<p class="sub">No pending requests.</p>')+'</div><div class="pn"><h2>Your friends</h2>'+(fl.length?fl.map(function(id){return who(id,'<button class="ghost sm" data-a="view" data-v="'+esc(id)+'">Stats</button><button class="ghost sm" data-a="unf" data-v="'+esc(id)+'">Remove</button>')}).join(''):'<p class="sub">No friends yet. Add people from the leaderboard.</p>')+'</div>'}
 return'<div class="hd"><h1>Social</h1></div><div class="tabs" style="margin:0"><button data-a="sub" data-v="lb" class="'+(sub==='lb'?'on':'')+'">Leaderboard</button><button data-a="sub" data-v="fr" class="'+(sub==='fr'?'on':'')+'">Friends'+(inc.length?' ('+inc.length+')':'')+'</button></div>'+body}
 function shop(){var U=S.u,inv=U.inv||[],eq=U.eq||{};
@@ -345,10 +360,10 @@ else if(a==='tab'){tab=v;S.cf=0;view()}
 else if(a==='sub'){sub=v;sel=null;view()}
 else if(a==='view'){sel=v;sub='fr';view()}
 else if(a==='close'){sel=null;view()}
-else if(a==='req'&&DB){DB.doc('requests/'+UID+'_'+v).set({a:UID,b:v}).catch(function(){})}
-else if(a==='acc'&&DB){DB.doc('friends/'+[UID,v].sort().join('_')).set({a:UID,b:v}).then(function(){return DB.doc('requests/'+v+'_'+UID).delete()}).catch(function(){})}
-else if(a==='dec'&&DB){DB.doc('requests/'+v+'_'+UID).delete().catch(function(){})}
-else if(a==='unf'&&DB){DB.doc('friends/'+[UID,v].sort().join('_')).delete().catch(function(){});sel=null}
+else if(a==='req'&&DB){reqFriend(v).catch(function(e){console.error(e);S.err='Could not send friend request. Check Firestore rules.';view()})}
+else if(a==='acc'&&DB){acceptFriend(v).catch(function(e){console.error(e);S.err='Could not accept request. Check Firestore rules.';view()})}
+else if(a==='dec'&&DB){declineFriend(v).catch(function(e){console.error(e);S.err='Could not decline request.';view()})}
+else if(a==='unf'&&DB){removeFriend(v).then(function(){sel=null}).catch(function(e){console.error(e);S.err='Could not remove friend.';view()})}
 else if(a==='buy'){var it=SHOP.filter(function(x){return x.id===v})[0],U=S.u,inv=U.inv||(U.inv=[]),eq=U.eq||(U.eq={}),key=it.t,val=key==='f'?+it.id.slice(1):it.n;if(inv.indexOf(v)<0){if((U.coins||0)<it.pr)return;U.coins-=it.pr;inv.push(v);eq[key]=val}else eq[key]=eq[key]===val?(key==='f'?0:''):val;save();view()}
 else if(a==='run'){var ac=actv(),Lq=S.u.log&&S.u.log[td()],j=0;while(j<ac.length&&Lq&&Lq.d.indexOf(ac[j])>-1)j++;if(j>=ac.length)return;var ex=S.workout[ac[j]];run={i:j,ph:'work',t:ex.u==='sec'?ex.v:null,t0:Date.now()};view();tick()}
 else if(a==='adv'){adv(false)}else if(a==='skipx'){adv(true)}
@@ -395,6 +410,8 @@ auth.onAuthStateChanged(async function(user){
  }else{
   S.step="auth";S.u={g:"",pfp:0};S.kits=mk();S.sel="easy";S.workout=null;
  }
+ if(user&&S.u&&S.u.name&&S.u.h&&S.u.w&&S.u.a)conn();
+ else if(!user){if(window._gymSocialUnsubs)window._gymSocialUnsubs.forEach(function(f){try{f()}catch(e){}});window._gymSocialUnsubs=[];UID=null;DB=null;P={};RQ=[];FR=[];}
  view();
 });
 view();
