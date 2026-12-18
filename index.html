@@ -644,8 +644,7 @@ else if(a==="auth"){
     var cred=await auth.createUserWithEmailAndPassword(email,p);cloudUser=cred.user;
     S.u.name=n;S.u.email=email;S.kits=mk();S.sel="easy";S.workout=null;
     S.u.kits=S.kits;S.u.sel=S.sel;S.u.workout=null;
-    S.u.createdAt=firebase.firestore.FieldValue.serverTimestamp();
-    await firestore.collection("users").doc(cloudUser.uid).set(S.u);
+    await firestore.collection("users").doc(cloudUser.uid).set(Object.assign({},S.u,{createdAt:firebase.firestore.FieldValue.serverTimestamp()}));
     S.step="pfp";S.err="";view();
    }else{
     var cred2=await auth.signInWithEmailAndPassword(email,p);cloudUser=cred2.user;
