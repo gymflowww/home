@@ -291,7 +291,7 @@ fbLoad().then(function(){
    var all=s.docs.map(function(d){return Object.assign({id:d.id},d.data())});
    RQ=all.filter(function(r){return!r.ch&&!r.cheer});
    CH=all.filter(function(r){return r.ch&&r.b===UID});rf();
-  },function(e){console.warn("GymFlow friend requests listener failed",e)});
+  },function(e){console.warn("GymFlow friend requests listener failed",e);tt(e.code==="permission-denied"?"Firestore rules are blocking friend requests. Update the rules.":"Friend requests could not load.")});
   offFriends=DB.collection("friendships").onSnapshot(function(s){
    FR=s.docs.map(function(d){return Object.assign({id:d.id},d.data())});rf();
   },function(e){console.warn("GymFlow friendships listener failed",e)});
@@ -802,10 +802,28 @@ else if(a==='tab'){tab=v;S.cf=0;view()}
 else if(a==='sub'){sub=v;sel=null;view()}
 else if(a==='view'){sel=v;view();var pe2=$('.pfp');if(pe2&&pe2.scrollIntoView)pe2.scrollIntoView({behavior:'smooth',block:'center'})}
 else if(a==='close'){sel=null;view()}
-else if(a==='req'&&DB){DB.doc('friendRequests/'+UID+'_'+v).set({a:UID,b:v}).catch(function(){})}
-else if(a==='acc'&&DB){DB.doc('friendships/'+[UID,v].sort().join('_')).set({a:UID,b:v}).then(function(){return DB.doc('friendRequests/'+v+'_'+UID).delete()}).catch(function(){})}
-else if(a==='dec'&&DB){DB.doc('friendRequests/'+v+'_'+UID).delete().catch(function(){})}
-else if(a==='unf'&&DB){DB.doc('friendships/'+[UID,v].sort().join('_')).delete().catch(function(){});sel=null}
+else if(a==='req'&&DB){
+ if(!UID||!v||v===UID){tt('You cannot add yourself');return}
+ var reqRef=DB.collection('friendRequests').doc(UID+'_'+v),friendRef=DB.collection('friendships').doc([UID,v].sort().join('_'));
+ reqRef.get().then(function(existing){
+  if(existing.exists){tt('Friend request already sent');return}
+  return friendRef.get().then(function(f){if(f.exists){tt('You are already friends');return}
+   return DB.collection('friendRequests').doc(v+'_'+UID).get().then(function(incoming){
+    if(incoming.exists)return friendRef.set({a:UID,b:v,createdAt:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){return incoming.ref.delete()}).then(function(){tt('Friend added!');view()});
+    return reqRef.set({a:UID,b:v,createdAt:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){tt('Friend request sent');view()});
+   });
+  });
+ }).catch(function(e){console.error('Friend request failed',e);tt(e.code==='permission-denied'?'Firebase rules blocked friend requests. Update Firestore rules.':'Could not send request: '+(e.message||'try again'))})
+}
+else if(a==='acc'&&DB){
+ if(!UID||!v||v===UID)return;
+ var incomingRef=DB.collection('friendRequests').doc(v+'_'+UID),friendRef2=DB.collection('friendships').doc([UID,v].sort().join('_'));
+ incomingRef.get().then(function(s){if(!s.exists){tt('That request is no longer available');view();return}
+ return friendRef2.set({a:UID,b:v,createdAt:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){return incomingRef.delete()}).then(function(){tt('Friend added!');sel=null;view()})
+ }).catch(function(e){console.error('Accept friend request failed',e);tt(e.code==='permission-denied'?'Firebase rules blocked this action. Check Firestore rules.':'Could not accept request: '+(e.message||'try again'))})
+}
+else if(a==='dec'&&DB){DB.collection('friendRequests').doc(v+'_'+UID).delete().then(function(){tt('Request declined');view()}).catch(function(e){console.error(e);tt('Could not decline request. Check Firestore rules.')})}
+else if(a==='unf'&&DB){DB.collection('friendships').doc([UID,v].sort().join('_')).delete().then(function(){tt('Friend removed');sel=null;view()}).catch(function(e){console.error(e);tt('Could not remove friend. Check Firestore rules.')})}
 else if(a==='buy'){var it=SHOP.filter(function(x){return x.id===v})[0],U=S.u,inv=U.inv||(U.inv=[]),eq=U.eq||(U.eq={}),key=it.t,val=key==='f'?+it.id.slice(1):it.n;if(inv.indexOf(v)<0){if((U.coins||0)<it.pr)return;U.coins-=it.pr;inv.push(v);eq[key]=val}else eq[key]=eq[key]===val?(key==='f'?0:''):val;save();view()}
 else if(a==='run'){var ac=actv(),Lq=S.u.log&&S.u.log[td()],j=0;while(j<ac.length&&Lq&&Lq.d.indexOf(ac[j])>-1)j++;if(j>=ac.length)return;var ex=S.workout[ac[j]];run={i:j,ph:'work',t:ex.u==='sec'?evl(ex):null,t0:Date.now()};view();tick()}
 else if(a==='adv'){adv(false)}else if(a==='skipx'){adv(true)}
