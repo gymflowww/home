@@ -651,7 +651,7 @@ for(i=0;i<5;i++){q=$('#ls'+i);if(q&&p>=(i+1)/5*.92)q.className='ok'}
 n=Math.min(tips.length-1,Math.floor(p*tips.length));if(n!==k){k=n;tp=$('#ltp');if(tp){tp.className='';void tp.offsetWidth;tp.className='ldtip';tp.textContent='Tip: '+tips[n]}}
 if(p>=1){end();return}setTimeout(step,50)}
 step();setTimeout(end,5200)}
-var FIREBASE_CONFIG={apiKey:'AIzaSyBoAMLe9ooT_7WyGsFgL-FrMjM6HsMLeEI',authDomain:'gymflow-28852.firebaseapp.com',projectId:'gymflow-28852',storageBucket:'gymflow-28852.firebasestorage.app',messagingSenderId:'250654137845',appId:'1:250654137845:web:3794c551772acd29ccd4bc',measurementId:'G-QQY4LPQ18Y'};
+var FIREBASE_CONFIG={apiKey:'AIzaSyBoAmLE9ooT_7WyGsFgL-FrMjM6HsMLeEI',authDomain:'gymflow-28852.firebaseapp.com',projectId:'gymflow-28852',storageBucket:'gymflow-28852.firebasestorage.app',messagingSenderId:'250654137845',appId:'1:250654137845:web:3794c551772acd29ccd4bc',measurementId:'G-QQY4LPQ18Y'};
 function fbLoad(){return new Promise(function(res,rej){if(window.firebase&&firebase.auth)return res();var u=['https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js','https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js','https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js'],i=0;function nx(){if(i>=u.length)return res();var s=document.createElement('script');s.src=u[i++];s.onload=nx;s.onerror=function(){rej(new Error('blocked'))};document.head.appendChild(s)}nx()})}
 function gdone(g){
  UID=g.uid;DB=firebase.firestore();
