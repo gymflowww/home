@@ -265,14 +265,41 @@ function tick(){clearInterval(iv);if(!run||run.t==null)return;iv=setInterval(fun
 function adv(sk){snd(660);var w=S.workout,ac=actv(),i=ac[run.i];if(run.ph==='work'){if(!sk)mark(i);if(run.i>=ac.length-1)return fin();if(!sk&&rr(w[i])>0){run.ph='rest';run.t=rr(w[i]);view();tick();return}}run.i++;run.ph='work';var n=w[ac[run.i]];run.t=n.u==='sec'?evl(n):null;view();tick()}
 function fin(){sess();clearInterval(iv);lg().m+=Math.max(1,Math.round((Date.now()-run.t0)/60000));run=null;var bn=S.u.bonus!==td();if(bn){S.u.coins=(S.u.coins||0)+25;S.u.bonus=td()}if(bn&&own(118))S.u.coins+=15;S.msg=(S.msg?S.msg+' ':'')+'Workout complete. Nice work.'+(bn?' +$25 bonus.':'');conf();snd(880);save();view()}
 var SHOP=[{id:'f1',t:'f',n:'Halo ring',pr:100},{id:'f2',t:'f',n:'Dashed orbit',pr:200},{id:'f3',t:'f',n:'Pulse glow',pr:350},{id:'f4',t:'f',n:'Double ring',pr:500},{id:'t1',t:'t',n:'Rookie',pr:50},{id:'t2',t:'t',n:'Iron Will',pr:150},{id:'t3',t:'t',n:'Machine',pr:300},{id:'t4',t:'t',n:'Legend',pr:800}];
-var DB=null,UID=null,net=null,P={},RQ=[],FR=[],sub='lb',sel=null,pt;
+var DB=null,UID=null,net=null,P={},RQ=[],FR=[],sub='lb',sel=null,pt,offPlayers=null,offRequests=null,offFriends=null;
 function pay(i){var U=S.u,P2=U.paid||(U.paid={}),a=P2[td()]||(P2[td()]=[]);if(a.indexOf(i)>-1)return;a.push(i);U.coins=(U.coins||0)+10;U.tot=(U.tot||0)+1}
 function avh(p,f,s){p=+p;if(!(p>=0&&p<8))p=0;return'<div class="av f'+((+f)||0)+'" style="width:'+s+'px;height:'+s+'px;padding:'+Math.round(s/5)+'px;flex:none">'+av(p)+'</div>'}
 function tl(l,v){return'<div class="t"><small>'+l+'</small><b>'+v+'</b></div>'}
 function rf(){if(S.step==='home'&&!run&&(tab==='social'||tab==='today'))view()}
 function pubSoon(){clearTimeout(pt);pt=setTimeout(function(){pub();ach()},1500)}
 function pub(){if(!DB||S.step!=='home')return;DB.doc('players/'+UID).set(mine()).catch(function(){})}
-function conn(){fbLoad().then(function(){if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);DB=firebase.firestore();firebase.auth().onAuthStateChanged(function(user){if(!user){UID=null;net=0;return}UID=user.uid;net=1;if(S.step==="auth"&&!restoring){restoring=true;gdone(user);return}DB.collection("players").onSnapshot(function(s){P={};s.docs.forEach(function(d){P[d.id]=d.data()});rf()});DB.collection("friendRequests").onSnapshot(function(s){var all=s.docs.map(function(d){return Object.assign({id:d.id},d.data())});RQ=all.filter(function(r){return!r.ch&&!r.cheer});CH=all.filter(function(r){return r.ch&&r.b===UID});rf()});DB.collection("friendships").onSnapshot(function(s){FR=s.docs.map(function(d){return Object.assign({id:d.id},d.data())});rf()});if(S.u&&S.u.name)pubSoon()})}).catch(function(e){console.warn("Firebase unavailable",e);net=0;rf()})}
+function conn(){
+fbLoad().then(function(){
+ if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+ DB=firebase.firestore();
+ firebase.auth().onAuthStateChanged(function(user){
+  if(offPlayers){offPlayers();offPlayers=null}
+  if(offRequests){offRequests();offRequests=null}
+  if(offFriends){offFriends();offFriends=null}
+  if(!user){UID=null;net=0;P={};RQ=[];FR=[];rf();return}
+  UID=user.uid;net=1;
+  // Start realtime listeners BEFORE restoring the profile. The old early return
+  // skipped these listeners on the first sign-in, leaving the leaderboard empty.
+  offPlayers=DB.collection("players").onSnapshot(function(s){
+   P={};s.docs.forEach(function(d){P[d.id]=d.data()});rf();
+  },function(e){console.warn("GymFlow players listener failed",e);net=0;rf()});
+  offRequests=DB.collection("friendRequests").onSnapshot(function(s){
+   var all=s.docs.map(function(d){return Object.assign({id:d.id},d.data())});
+   RQ=all.filter(function(r){return!r.ch&&!r.cheer});
+   CH=all.filter(function(r){return r.ch&&r.b===UID});rf();
+  },function(e){console.warn("GymFlow friend requests listener failed",e)});
+  offFriends=DB.collection("friendships").onSnapshot(function(s){
+   FR=s.docs.map(function(d){return Object.assign({id:d.id},d.data())});rf();
+  },function(e){console.warn("GymFlow friendships listener failed",e)});
+  if(S.step==="auth"&&!restoring){restoring=true;gdone(user);return}
+  if(S.u&&S.u.name)pubSoon();
+ });
+}).catch(function(e){console.warn("Firebase unavailable",e);net=0;rf()});
+}
 function stat(U){var L=U.log||{},me=U===S.u,k=((me?S.kits:U.kits)||[]).filter(function(x){return x.id===(me?S.sel:U.sel)})[0],n=(L[td()]&&L[td()].d.length)?0:1,sk=0,wk=[],m=0,i,e=U.eq||{};
 while(L[dk(n)]&&L[dk(n)].d.length){sk++;n++}for(i=6;i>=0;i--)wk.push((L[dk(i)]||{d:[]}).d.length);Object.keys(L).forEach(function(d){m+=L[d].m||0});
 return{n:U.name,p:U.pfp||0,fr:e.f||0,ti:e.t||'',sc:U.tot||0,st:sk,m:m,c:U.coins||0,wk:wk,k:k?k.name:'',u:Date.now()}}
@@ -760,10 +787,10 @@ else if(a==='rs'){if(!S.cf2){S.cf2=1;view();return}['log','paid','bxl','wt','hrs
 else if(a==='adf'){advf=v;view()}
 else if(a==='adc'){claim(+v);save();tt('Reward claimed');view()}
 else if(a==='adall'){Object.keys(S.u.au||{}).forEach(function(i){claim(+i)});save();tt('All rewards claimed');view()}
-else if(a==='chr'&&DB){var U6=S.u;U6.chr=(U6.chr||0)+1;(U6.ia||(U6.ia={}))[v]=1;DB.doc('requests/cheer_'+UID+'_'+v).set({a:UID,b:v,cheer:1,t:Date.now()}).catch(function(){});tt('Cheer sent');save()}
-else if(a==='chg'&&DB){var U7=S.u,cl9=U7.chl||(U7.chl={});if(cl9[v]){tt('A challenge is already running');return}var p9=P[v]||{};cl9[v]={t:Date.now(),sa:U7.tot||0,sb:+p9.sc||0,n:p9.n||'Friend'};U7.chs=(U7.chs||0)+1;(U7.ia||(U7.ia={}))[v]=1;DB.doc('requests/ch_'+UID+'_'+v).set({a:UID,b:v,ch:1,t:Date.now()}).catch(function(){});tt('Challenge started. 3 days.');save();view()}
-else if(a==='chj'&&DB){var U8=S.u,p8=P[v]||{};(U8.chl||(U8.chl={}))[v]={t:Date.now(),sa:U8.tot||0,sb:+p8.sc||0,n:p8.n||'Friend'};(U8.ia||(U8.ia={}))[v]=1;DB.doc('requests/ch_'+v+'_'+UID).delete().catch(function(){});save();view()}
-else if(a==='chx'&&DB){DB.doc('requests/ch_'+v+'_'+UID).delete().catch(function(){})}
+else if(a==='chr'&&DB){var U6=S.u;U6.chr=(U6.chr||0)+1;(U6.ia||(U6.ia={}))[v]=1;DB.doc('friendRequests/cheer_'+UID+'_'+v).set({a:UID,b:v,cheer:1,t:Date.now()}).catch(function(){});tt('Cheer sent');save()}
+else if(a==='chg'&&DB){var U7=S.u,cl9=U7.chl||(U7.chl={});if(cl9[v]){tt('A challenge is already running');return}var p9=P[v]||{};cl9[v]={t:Date.now(),sa:U7.tot||0,sb:+p9.sc||0,n:p9.n||'Friend'};U7.chs=(U7.chs||0)+1;(U7.ia||(U7.ia={}))[v]=1;DB.doc('friendRequests/ch_'+UID+'_'+v).set({a:UID,b:v,ch:1,t:Date.now()}).catch(function(){});tt('Challenge started. 3 days.');save();view()}
+else if(a==='chj'&&DB){var U8=S.u,p8=P[v]||{};(U8.chl||(U8.chl={}))[v]={t:Date.now(),sa:U8.tot||0,sb:+p8.sc||0,n:p8.n||'Friend'};(U8.ia||(U8.ia={}))[v]=1;DB.doc('friendRequests/ch_'+v+'_'+UID).delete().catch(function(){});save();view()}
+else if(a==='chx'&&DB){DB.doc('friendRequests/ch_'+v+'_'+UID).delete().catch(function(){})}
 else if(a==='goog'){googleIn()}
 else if(a==='bxs'){bxo(+v)}
 else if(a==='bxrand'){bxo(Math.floor(Math.random()*BXC.length))}
@@ -775,10 +802,10 @@ else if(a==='tab'){tab=v;S.cf=0;view()}
 else if(a==='sub'){sub=v;sel=null;view()}
 else if(a==='view'){sel=v;view();var pe2=$('.pfp');if(pe2&&pe2.scrollIntoView)pe2.scrollIntoView({behavior:'smooth',block:'center'})}
 else if(a==='close'){sel=null;view()}
-else if(a==='req'&&DB){DB.doc('requests/'+UID+'_'+v).set({a:UID,b:v}).catch(function(){})}
-else if(a==='acc'&&DB){DB.doc('friends/'+[UID,v].sort().join('_')).set({a:UID,b:v}).then(function(){return DB.doc('requests/'+v+'_'+UID).delete()}).catch(function(){})}
-else if(a==='dec'&&DB){DB.doc('requests/'+v+'_'+UID).delete().catch(function(){})}
-else if(a==='unf'&&DB){DB.doc('friends/'+[UID,v].sort().join('_')).delete().catch(function(){});sel=null}
+else if(a==='req'&&DB){DB.doc('friendRequests/'+UID+'_'+v).set({a:UID,b:v}).catch(function(){})}
+else if(a==='acc'&&DB){DB.doc('friendships/'+[UID,v].sort().join('_')).set({a:UID,b:v}).then(function(){return DB.doc('friendRequests/'+v+'_'+UID).delete()}).catch(function(){})}
+else if(a==='dec'&&DB){DB.doc('friendRequests/'+v+'_'+UID).delete().catch(function(){})}
+else if(a==='unf'&&DB){DB.doc('friendships/'+[UID,v].sort().join('_')).delete().catch(function(){});sel=null}
 else if(a==='buy'){var it=SHOP.filter(function(x){return x.id===v})[0],U=S.u,inv=U.inv||(U.inv=[]),eq=U.eq||(U.eq={}),key=it.t,val=key==='f'?+it.id.slice(1):it.n;if(inv.indexOf(v)<0){if((U.coins||0)<it.pr)return;U.coins-=it.pr;inv.push(v);eq[key]=val}else eq[key]=eq[key]===val?(key==='f'?0:''):val;save();view()}
 else if(a==='run'){var ac=actv(),Lq=S.u.log&&S.u.log[td()],j=0;while(j<ac.length&&Lq&&Lq.d.indexOf(ac[j])>-1)j++;if(j>=ac.length)return;var ex=S.workout[ac[j]];run={i:j,ph:'work',t:ex.u==='sec'?evl(ex):null,t0:Date.now()};view();tick()}
 else if(a==='adv'){adv(false)}else if(a==='skipx'){adv(true)}
